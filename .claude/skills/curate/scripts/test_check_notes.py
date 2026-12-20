@@ -114,6 +114,10 @@ class CheckNotes(unittest.TestCase):
         self.write("salsa/music/clave.md", NOTE.replace("draft", "reviewed"))
         self.check("status is reviewed, but (draft)")
 
+    def test_broken_link_on_home_page(self):
+        self.write("index.md", "[Clave](salsa/music/clave.md) [Grid](interactive/gone.html)\n")
+        self.check("index.md: broken link: interactive/gone.html")
+
     def test_missing_learning_path(self):
         (self.root / "tango/learning-path.md").unlink()
         self.check("learning-path.md: missing")

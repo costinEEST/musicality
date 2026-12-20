@@ -169,6 +169,15 @@ label { display: inline-flex; gap: .4rem; align-items: center; }
 
 <script>
 "use strict";
+// On the website, notes are served as HTML pages, and a folder's README.md as the folder itself.
+if (location.protocol.startsWith("http")) {
+  document.querySelectorAll('a[href$=".md"], a[href*=".md#"]').forEach(a => {
+    const url = new URL(a.getAttribute("href"), location.href);
+    if (url.origin !== location.origin) return;
+    url.pathname = url.pathname.replace(/README\.md$/, "").replace(/\.md$/, ".html");
+    a.href = url.href;
+  });
+}
 // Steps: 8 eighth notes per bar. Index 0 = 1, 1 = 1&, 2 = 2, 3 = 2&, 4 = 3, 5 = 3&, 6 = 4, 7 = 4&.
 // Kinds: "hit", "light", "low" (low drum or bass note), "long" (longer note or scrape).
 // Bass and guitar notes carry a chord tone: 0 = root, 1 = third, 2 = fifth, 3 = octave.

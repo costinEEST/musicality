@@ -1,0 +1,16 @@
+# GitHub Pages settings. The site is built from the main branch, folder /.
+title: Musicality
+description: Study notes on the music of salsa, bachata and tango, for dancers
+theme: jekyll-theme-primer
+plugins:
+  - jekyll-relative-links
+  - jekyll-optional-front-matter
+  - jekyll-readme-index
+  - jekyll-titles-from-headings
+  - jekyll-default-layout
+relative_links:
+  enabled: true
+exclude:
+  - inbox
+  - AGENTS.md
+  - .document-reader

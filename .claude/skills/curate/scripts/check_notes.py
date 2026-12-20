@@ -117,8 +117,8 @@ def main():
         sys.exit(f"{root} does not have a README.md in each of: {', '.join(DANCES)}")
 
     problems, notes = [], 0
-    readme = root / "README.md"
-    files = [readme] if readme.is_file() else []
+    # Pages outside the dance folders whose links must work too: the README, the website's home page, interactive/.
+    files = [p for p in (root / "README.md", root / "index.md", root / "interactive" / "README.md") if p.is_file()]
     for dance in DANCES:
         base = root / dance
         index = base / "README.md"
