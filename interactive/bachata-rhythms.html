@@ -101,7 +101,7 @@ label { display: inline-flex; gap: .4rem; align-items: center; }
 </style>
 </head>
 <body>
-<p class="muted"><a href="../bachata/music/derecho-majao-mambo.md">Back to the note: derecho, majao and mambo</a></p>
+<p class="muted"><a href="../bachata/music/derecho-majao-mambo.html" data-note="../bachata/music/derecho-majao-mambo.md">Back to the note: derecho, majao and mambo</a></p>
 <h1>Bachata rhythms: derecho, majao, mambo</h1>
 <p>A bachata band moves between three rhythms. Switch between them and hear what changes. The tempo stays the same: only the pattern each instrument plays changes. Headphones help, and laptop speakers lose most of the bass.</p>
 <p class="muted">This groove is synthesized in your browser and follows the patterns that iASO Records describes in <a href="https://www.iasorecords.com/release/bachata-breakdown-en-vivo">Bachata Breakdown En Vivo</a>. Real bands vary them. Where iASO says a part is improvised, the grid says so.</p>
@@ -169,15 +169,8 @@ label { display: inline-flex; gap: .4rem; align-items: center; }
 
 <script>
 "use strict";
-// On the website, notes are served as HTML pages, and a folder's README.md as the folder itself.
-if (location.protocol.startsWith("http")) {
-  document.querySelectorAll('a[href$=".md"], a[href*=".md#"]').forEach(a => {
-    const url = new URL(a.getAttribute("href"), location.href);
-    if (url.origin !== location.origin) return;
-    url.pathname = url.pathname.replace(/README\.md$/, "").replace(/\.md$/, ".html");
-    a.href = url.href;
-  });
-}
+// Links to notes point at the website's HTML pages. Opened from disk, there are only the .md files.
+if (!location.protocol.startsWith("http")) document.querySelectorAll("a[data-note]").forEach(a => a.href = a.dataset.note);
 // Steps: 8 eighth notes per bar. Index 0 = 1, 1 = 1&, 2 = 2, 3 = 2&, 4 = 3, 5 = 3&, 6 = 4, 7 = 4&.
 // Kinds: "hit", "light", "low" (low drum or bass note), "long" (longer note or scrape).
 // Bass and guitar notes carry a chord tone: 0 = root, 1 = third, 2 = fifth, 3 = octave.

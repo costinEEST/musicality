@@ -118,6 +118,12 @@ class CheckNotes(unittest.TestCase):
         self.write("index.md", "[Clave](salsa/music/clave.md) [Grid](interactive/gone.html)\n")
         self.check("index.md: broken link: interactive/gone.html")
 
+    def test_interactive_page_note_link(self):
+        self.write("interactive/grid.html", '<a href="../salsa/music/clave.html" data-note="../salsa/music/clave.md">')
+        self.check()
+        self.write("interactive/grid.html", '<a href="../salsa/music/gone.html" data-note="../salsa/music/gone.md">')
+        self.check("interactive/grid.html: broken link: ../salsa/music/gone.md")
+
     def test_missing_learning_path(self):
         (self.root / "tango/learning-path.md").unlink()
         self.check("learning-path.md: missing")

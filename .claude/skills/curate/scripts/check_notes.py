@@ -154,6 +154,12 @@ def main():
             elif anchor and target.suffix == ".md" and anchor not in anchors(target.read_text(encoding="utf-8")):
                 problems.append((path, f"no such heading: {link}"))
 
+    # Interactive pages link back to their note as data-note="path/to/note.md".
+    for page in sorted((root / "interactive").glob("*.html")):
+        for link in re.findall(r'data-note="([^"#]+)', page.read_text(encoding="utf-8")):
+            if not (page.parent / link).resolve().is_file():
+                problems.append((page, f"broken link: {link}"))
+
     for path, problem in problems:
         print(f"{path.relative_to(root)}: {problem}")
     inbox = root / "inbox"

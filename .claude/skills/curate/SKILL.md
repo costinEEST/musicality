@@ -59,8 +59,13 @@ When hearing or trying something would teach it faster than reading, add a page 
 - Synthesize sounds with the Web Audio API. Never include recordings or samples you may not share.
 - Every pattern on the page must match the note it serves, with the same sources listed at the bottom of the page. Mark anything improvised or illustrative as such.
 - Support keyboard use, screen readers, dark mode and narrow screens.
-- Link the page from its note and from `interactive/README.md`, and link back to the note from the page.
+- Link the page from its note, from `interactive/README.md` and from the "Try it" table of the website's home page, `index.md`.
+- Link back to the note from the page with `href` set to the note's web address (`.html`) and `data-note` to the `.md` file, for example `<a href="../bachata/music/clave.html" data-note="../bachata/music/clave.md">`. A line of script switches to `data-note` when the page is not served over the web, and the checker checks that the `.md` file exists.
 - Open the page in a browser and try every control before you finish.
+
+## The website
+
+GitHub Pages publishes the repository from `main` at https://costineest.github.io/musicality/, with the settings in `_config.yml`. Links between notes stay as `.md` links: the site turns them into page links. `index.md` is the home page: keep its "Recent notes" list to the five newest notes, and add each new interactive page to "Try it". `inbox/` is not published.
 
 ## Check the facts
 

@@ -14,6 +14,8 @@ Pages to hear and try a concept. They run in your browser, with no sign-up and n
 | --- | --- |
 | [Bachata rhythms](interactive/bachata-rhythms.html) | Hear derecho, majao and mambo on a grid of the five instruments, mute or solo each one, take a quiz, and follow a song that changes rhythm |
 
+All pages, with the note each one belongs to: [interactive pages](interactive/README.md).
+
 ## Start with a dance
 
 | Dance | Learning path | Listening | All notes |
@@ -22,7 +24,7 @@ Pages to hear and try a concept. They run in your browser, with no sign-up and n
 | Bachata | [Learning path](bachata/learning-path.md) | [Essential listening](bachata/essential-listening.md) | [Bachata notes](bachata/README.md) |
 | Tango | [Learning path](tango/learning-path.md) | [Essential listening](tango/essential-listening.md) | [Tango notes](tango/README.md) |
 
-For every dance: [Find the beat](shared/music/find-the-beat.md), [Find count 1](shared/music/find-count-1.md), and the [glossary](shared/glossary.md).
+For every dance: [Find the beat](shared/music/find-the-beat.md), [Find count 1](shared/music/find-count-1.md), and the [glossary](shared/glossary.md). All of them are in the [shared notes](shared/README.md).
 
 ## Recent notes
 
