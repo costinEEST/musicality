@@ -6,6 +6,7 @@ Exits with 1 if there are problems. Needs only the standard library.
 """
 import re
 import sys
+from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote
 
@@ -110,6 +111,42 @@ def check_note(path, dance, parts, text):
         yield "no list under ## Sources"
 
 
+
+class BackLinks(HTMLParser):
+    """Collect (href, data-note) from every <a data-note> in a page, whatever the attribute quoting."""
+
+    def __init__(self):
+        super().__init__()
+        self.links = []
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if tag == "a" and "data-note" in attrs:
+            self.links.append((attrs.get("href"), attrs["data-note"] or ""))
+
+
+def check_back_links(page):
+    """Interactive pages link back to their note as <a href="note.html" data-note="note.md">.
+
+    The .md file and its section must exist, and href must be the note's web address
+    (a README.md is served as its folder)."""
+    parser = BackLinks()
+    parser.feed(page.read_text(encoding="utf-8"))
+    problems = []
+    for href, link in parser.links:
+        note, _, anchor = link.partition("#")
+        target = (page.parent / unquote(note)).resolve()
+        if not target.is_file():
+            problems.append(f"broken link: {link}")
+        elif anchor and target.suffix == ".md" and unquote(anchor) not in anchors(target.read_text(encoding="utf-8")):
+            problems.append(f"no such heading: {link}")
+        web = re.sub(r"README\.md$", "", note)
+        web = web[:-3] + ".html" if web.endswith(".md") else web
+        web += f"#{anchor}" if anchor else ""
+        if href != web:
+            problems.append(f'href should be "{web}" for data-note "{link}"')
+    return problems
+
 def main():
     default = Path(__file__).resolve().parents[4]
     root = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else default
@@ -154,11 +191,8 @@ def main():
             elif anchor and target.suffix == ".md" and anchor not in anchors(target.read_text(encoding="utf-8")):
                 problems.append((path, f"no such heading: {link}"))
 
-    # Interactive pages link back to their note as data-note="path/to/note.md".
     for page in sorted((root / "interactive").glob("*.html")):
-        for link in re.findall(r'data-note="([^"#]+)', page.read_text(encoding="utf-8")):
-            if not (page.parent / link).resolve().is_file():
-                problems.append((page, f"broken link: {link}"))
+        problems += [(page, p) for p in check_back_links(page)]
 
     for path, problem in problems:
         print(f"{path.relative_to(root)}: {problem}")

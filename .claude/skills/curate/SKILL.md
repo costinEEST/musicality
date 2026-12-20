@@ -60,7 +60,7 @@ When hearing or trying something would teach it faster than reading, add a page 
 - Every pattern on the page must match the note it serves, with the same sources listed at the bottom of the page. Mark anything improvised or illustrative as such.
 - Support keyboard use, screen readers, dark mode and narrow screens.
 - Link the page from its note, from `interactive/README.md` and from the "Try it" table of the website's home page, `index.md`.
-- Link back to the note from the page with `href` set to the note's web address (`.html`) and `data-note` to the `.md` file, for example `<a href="../bachata/music/clave.html" data-note="../bachata/music/clave.md">`. A line of script switches to `data-note` when the page is not served over the web, and the checker checks that the `.md` file exists.
+- Link back to the note from the page with `href` set to the note's web address (`.html`) and `data-note` to the `.md` file, for example `<a href="../bachata/music/clave.html" data-note="../bachata/music/clave.md">`. A line of script switches to `data-note` when the page is not served over the web, and the checker checks that the `.md` file exists and that `href` is its web address.
 - Open the page in a browser and try every control before you finish.
 
 ## The website

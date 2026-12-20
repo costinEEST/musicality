@@ -124,6 +124,26 @@ class CheckNotes(unittest.TestCase):
         self.write("interactive/grid.html", '<a href="../salsa/music/gone.html" data-note="../salsa/music/gone.md">')
         self.check("interactive/grid.html: broken link: ../salsa/music/gone.md")
 
+    def test_interactive_page_href_matches_note(self):
+        self.write("interactive/grid.html", '<a href="../salsa/music/other.html" data-note="../salsa/music/clave.md">')
+        self.check('href should be "../salsa/music/clave.html" for data-note "../salsa/music/clave.md"')
+
+    def test_interactive_page_href_missing(self):
+        self.write("interactive/grid.html", '<a data-note="../salsa/music/clave.md">')
+        self.check('href should be "../salsa/music/clave.html"')
+
+    def test_interactive_page_href_to_readme_and_anchor(self):
+        self.write("interactive/grid.html", '<a data-note="../salsa/README.md#music" href="../salsa/#music">')
+        self.check()
+
+    def test_interactive_page_single_quotes(self):
+        self.write("interactive/grid.html", "<a href='../salsa/music/clave.html#sources' data-note='../salsa/music/clave.md#sources'>")
+        self.check()
+
+    def test_interactive_page_missing_heading(self):
+        self.write("interactive/grid.html", '<a href="../salsa/music/clave.html#gone" data-note="../salsa/music/clave.md#gone">')
+        self.check("interactive/grid.html: no such heading: ../salsa/music/clave.md#gone")
+
     def test_missing_learning_path(self):
         (self.root / "tango/learning-path.md").unlink()
         self.check("learning-path.md: missing")
