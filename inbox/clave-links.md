@@ -11,6 +11,7 @@
 - [todo] https://sonycasino.com/2015/07/10/musicality-learning-to-play-the-clave-pattern: short post around a video
 - [done] https://sonycasino.com/2016/03/07/la-clave-2-3-o-3-2-entendiendo-la-diferencia-y-sus-aplicaciones: clave note
 - [skipped] https://www.rhythmspirit.com/practice-makes-perfect-clave-and-bell-pattern-exercises.html: shop page for a book
+- [partly] https://folkways-media.si.edu/docs/folkways/lessons/SFLN069_teacher_guide.pdf: found while researching; used for the clave and find the beat. Left: salsa history (pp. 12–18) for salsa/culture, and "Mi Gente" section by section (pp. 18–20) for salsa/listening
 
 ## Jason Harry
 
@@ -34,8 +35,8 @@
 - [todo] https://rhythmnotes.net/conga-drums: conga sounds, for salsa/instruments
 - [skipped] https://rhythmnotes.gumroad.com/l/kick-drum-permutations: product page for drummers
 - [skipped] https://rhythmnotes.gumroad.com/l/practicedrumschecklist: product page; the checklists are below
-- [todo] https://mcusercontent.com/853a2837b85acdb6b98871d77/files/2e2e9ad3-2125-4a30-8640-d52231344c0a/Practice_Drums_Checklist_Congas_2_.pdf: playing exercises; look for patterns to clap
-- [todo] https://mcusercontent.com/853a2837b85acdb6b98871d77/files/d6bc4ded-1843-4096-9be2-1cf48a1e238a/Practice_Drums_Checklist_1_1_.pdf: not opened; look for patterns to clap
+- [skipped] https://mcusercontent.com/853a2837b85acdb6b98871d77/files/2e2e9ad3-2125-4a30-8640-d52231344c0a/Practice_Drums_Checklist_Congas_2_.pdf: read in full; hand technique and practice habits for conga players, no salsa groove to clap
+- [skipped] https://mcusercontent.com/853a2837b85acdb6b98871d77/files/d6bc4ded-1843-4096-9be2-1cf48a1e238a/Practice_Drums_Checklist_1_1_.pdf: read in full; stick exercises for drummers, nothing on salsa, bachata or tango
 
 ## Matias Löyttyniemi
 

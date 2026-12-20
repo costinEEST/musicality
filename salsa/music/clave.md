@@ -25,11 +25,11 @@ rumba, 3-2   x . . x . . . x . . x . x . . .
 - **Son or rumba** differ in one stroke: the last of the three side comes half a count later in rumba clave.
 - Two strokes of the three side have names: the second is the **bombo** and the third is the **ponche** ([Löyttyniemi](https://courses.timbero.fi/clave)).
 
-These positions follow the [Berklee PULSE lesson](https://pulse.berklee.edu/content/public/pub_unit_assets/lessons/lesson5_banded/The%20Clave_lesson.pdf), which counts two bars of four instead of one to eight.
+These positions follow the [Berklee PULSE lesson, pp. 3–4](https://pulse.berklee.edu/content/public/pub_unit_assets/lessons/lesson5_banded/The%20Clave_lesson.pdf), which counts two bars of four instead of one to eight.
 
 ## How to hear it
 
-When the sticks are played, listen for a dry, high click that does not change through the song. In salsa, often nobody plays them, and the other parts only imply the pattern ([Smithsonian Folkways, p. 15](https://folkways-media.si.edu/docs/folkways/lessons/SFLN069_teacher_guide.pdf)).
+When the sticks are played, listen for a dry, high click that does not change through the song. In salsa, often nobody plays them, and the other parts only imply the pattern ([Smithsonian Folkways, p. 14](https://folkways-media.si.edu/docs/folkways/lessons/SFLN069_teacher_guide.pdf)).
 
 When the sticks are missing, the piano can help. In a typical 2-3 piano pattern, the two side starts on the beat and the three side is played off it ([Wikipedia, Salsa musical structure](https://en.wikipedia.org/wiki/Salsa_(musical_structure))).
 
@@ -41,7 +41,7 @@ Do not worry about telling 3-2 from 2-3 yet. On a loop, the clave sounds the sam
 
 ## How it varies
 
-- **Changes of direction.** A beginner lesson may say that a song keeps one version throughout ([Berklee PULSE](https://pulse.berklee.edu/content/public/pub_unit_assets/lessons/lesson5_banded/The%20Clave_lesson.pdf)). Some songs do change, and Kevin Moore describes two ways ([timba.com](https://www.timba.com/artist_pages/clave-debate-4)):
+- **Changes of direction.** A beginner lesson may say that a song keeps one version throughout ([Berklee PULSE, p. 3](https://pulse.berklee.edu/content/public/pub_unit_assets/lessons/lesson5_banded/The%20Clave_lesson.pdf)). Some songs do change, and Kevin Moore describes two ways ([timba.com](https://www.timba.com/artist_pages/clave-debate-4)):
   - The clave keeps alternating without a break, and the phrases move against it, for example after a phrase with an odd number of bars. Moore calls this New York style. Eddie Palmieri describes adding a bar to line the two up ([interview, 2001](https://marktowns.com/eddie-palmieri-on-the-clave/)).
   - One side of the clave is played twice in a row, and the phrases continue as before. Moore calls this clave license.
 - **Naming.** Talking about 3-2 and 2-3 is common in salsa but much less so in Cuba ([Wikipedia, Salsa musical structure](https://en.wikipedia.org/wiki/Salsa_(musical_structure)), citing Mongo Santamaría and Alain Pérez).
@@ -62,7 +62,7 @@ From easiest to hardest:
 
 1. [SalsaCoach clave player](https://mysalsacoach.com/learn/clave/#:~:text=Practise%20hearing%20it): a practice loop, not a song. It plays 2-3 son clave with a bell that you can mute.
 2. [Adalberto Álvarez y su Son, "Verdaderos soneros"](https://www.youtube.com/watch?v=b69eqqsfHM0), also on [*Jugando con candela*](https://music.apple.com/us/album/verdaderos-soneros/252784810?i=252785193) (1999). At 0:37 in the video you hear the clave almost alone. At 0:46 the piano and the others enter on the two side, and from there the song is in 2-3 ([Son y Casino, in Spanish](https://sonycasino.com/2016/03/07/la-clave-2-3-o-3-2-entendiendo-la-diferencia-y-sus-aplicaciones/)).
-3. [Compay Segundo and Cuarteto Patria, "Guajira guantanamera"](https://music.apple.com/us/album/guajira-gunatanamera/82054097?i=82054069) on *Cuba in Washington* (Smithsonian Folkways, 1997, [track 12](https://folkways-media.si.edu/docs/folkways/artwork/SFW40461.pdf)). A Smithsonian lesson uses this song for clapping the clave that the other parts imply ([teacher's guide, pp. 13–15](https://folkways-media.si.edu/docs/folkways/lessons/SFLN069_teacher_guide.pdf)).
+3. [Compay Segundo and Cuarteto Patria, "Guajira guantanamera"](https://music.apple.com/us/album/guajira-gunatanamera/82054097?i=82054069) on *Cuba in Washington* (Smithsonian Folkways, 1997, [track 12](https://folkways-media.si.edu/docs/folkways/artwork/SFW40461.pdf)). A Smithsonian lesson uses this song for clapping the clave that the other parts imply ([teacher's guide, pp. 13–15](https://folkways-media.si.edu/docs/folkways/lessons/SFLN069_teacher_guide.pdf)). The album notes say that the sticks do appear on some of the group's tracks, without naming them ([PDF p. 9](https://folkways-media.si.edu/docs/folkways/artwork/SFW40461.pdf)), so you may hear them here.
 4. [Rubén Blades, "Todos Vuelven"](https://music.apple.com/us/album/todos-vuelven/1781298247?i=1781298251), on *Buscando América* (1984), arranged by Oscar Hernández. It starts in 3-2 on the first note, and the direction changes between sections ([Kevin Moore, timba.com](https://www.timba.com/artist_pages/clave-debate-4)).
 5. [Eddie Palmieri, "Bilongo"](https://music.apple.com/us/album/bilongo-feat-ismael-quintana/1464276912?i=1464277173), on *Superimposition* (Tico, recorded 1969, released 1970), sung by Ismael Quintana. José Rodríguez plays the trombone riffs, called *moñas* ([Fania](https://fania.com/record/superimposition/)), which are analysed as 2-3 ([Wikipedia, Salsa musical structure](https://en.wikipedia.org/wiki/Salsa_(musical_structure))). This is not a beginner example. Palmieri says he added an extra bar that the Cuban versions did not have, and the interviewer places it before the bridge ([interview, 2001](https://marktowns.com/eddie-palmieri-on-the-clave/)).
 
@@ -81,7 +81,11 @@ Still missing: a song where the sticks are easy to hear from start to finish.
 
 1. Play ["Verdaderos soneros"](https://www.youtube.com/watch?v=b69eqqsfHM0) from 0:37 and clap along with the sticks until 0:46.
 2. Keep clapping when the band enters. Notice that the new phrase starts on your two side.
-3. Play ["Guajira guantanamera"](https://music.apple.com/us/album/guajira-gunatanamera/82054097?i=82054069) and try to keep the clave going with no sticks to lean on. Then walk the beat while you clap.
+3. Play ["Guajira guantanamera"](https://music.apple.com/us/album/guajira-gunatanamera/82054097?i=82054069) and try to keep the clave going by yourself. Then walk the beat while you clap.
+
+**With a friend**
+
+One of you claps a steady beat while the other claps the clave, then you swap. Start slowly and try other speeds ([Berklee PULSE, pp. 4–5](https://pulse.berklee.edu/content/public/pub_unit_assets/lessons/lesson5_banded/The%20Clave_lesson.pdf)).
 
 **Later, with changes of direction**
 
@@ -124,14 +128,14 @@ Play ["Bilongo"](https://music.apple.com/us/album/bilongo-feat-ismael-quintana/1
 
 ## Sources
 
-- [The Clave, lesson plan](https://pulse.berklee.edu/content/public/pub_unit_assets/lessons/lesson5_banded/The%20Clave_lesson.pdf), Berklee PULSE: stroke positions
+- [The Clave, lesson plan](https://pulse.berklee.edu/content/public/pub_unit_assets/lessons/lesson5_banded/The%20Clave_lesson.pdf), Berklee PULSE: stroke positions, partner exercise
 - [Fiesta Means Dancing, teacher's guide](https://folkways-media.si.edu/docs/folkways/lessons/SFLN069_teacher_guide.pdf), Smithsonian Folkways, 2023: clave in son and salsa
 - [Eddie Palmieri on the clave](https://marktowns.com/eddie-palmieri-on-the-clave/), interview by Mark Towns, JazzHouston, 6 November 2001
 - [Clave debate 4](https://www.timba.com/artist_pages/clave-debate-4), Kevin Moore, timba.com: changes of direction, "Todos Vuelven"
 - [Clave explained for dancers](https://courses.timbero.fi/clave), Matias Löyttyniemi, dance teacher who states a master's degree in musicology: bombo, ponche, congas
 - [La clave: ¿2-3 o 3-2?](https://sonycasino.com/2016/03/07/la-clave-2-3-o-3-2-entendiendo-la-diferencia-y-sus-aplicaciones/), Son y Casino, 2016, in Spanish: "Verdaderos soneros"
 - [Against clave](https://sonycasino.com/2015/06/20/against-clave-why-this-instrument-may-not-be-the-best-one-in-helping-you-keep-a-beat), Son y Casino, 2015: congas for keeping time
-- [Cuba in Washington, liner notes](https://folkways-media.si.edu/docs/folkways/artwork/SFW40461.pdf), Smithsonian Folkways, 1997: "Guajira guantanamera"
+- [Cuba in Washington, liner notes](https://folkways-media.si.edu/docs/folkways/artwork/SFW40461.pdf), Smithsonian Folkways, 1997: "Guajira guantanamera", use of the sticks
 - [Superimposition](https://fania.com/record/superimposition/), Fania: musicians
 - [Superimposition (album)](https://en.wikipedia.org/wiki/Superimposition_(album)), Wikipedia: label and years
 - [What the clave tells you](https://mysalsacoach.com/learn/clave/), Carlos Morales Jr., SalsaCoach: dancer counts and practice player

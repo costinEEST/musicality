@@ -6,6 +6,7 @@ Points that sources for dancers often get wrong or blur. Use them as prompts for
 
 - **Clave direction.** 3-2 and 2-3 are the same pattern started from a different half. In dancer counts, son clave 3-2 falls on 1, 2&, 4, 6, 7, and 2-3 falls on 2, 3, 5, 6&, 8.
 - **Son and rumba clave.** They differ by one stroke: the last of the three side comes half a count later in rumba (4& instead of 4, in 3-2).
+- **Which side is syncopated.** Sources disagree. The [Smithsonian teacher's guide, p. 14](https://folkways-media.si.edu/docs/folkways/lessons/SFLN069_teacher_guide.pdf) puts the syncopation on the two side, while descriptions of piano patterns put the off-beat playing on the three side. Say whether you mean the clave strokes or the other parts, and check a second source.
 - **On1 and On2** describe when the dancer breaks. They are not properties of a song, and neither is the clave direction. "On2" also covers more than one timing.
 - **Hearing the direction is hard.** On its own, a looped clave sounds the same either way. The phrasing of the song decides, so do not give beginners an exercise that depends on judging it.
 - **Clave is often implied.** Many recordings have no audible claves, so do not tell the reader to listen for the sticks in every song.

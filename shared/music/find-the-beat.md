@@ -30,7 +30,7 @@ Follow one instrument that plays evenly, and ignore the rest at first.
 | Bachata | the güira, a metal scraper | a steady scrape that works like a metronome ([Salsa Vida](https://www.salsavida.com/articles/bachata-instruments/)) |
 | Tango | the piano, double bass and bandoneon | usually share the pulse, because there are no drums ([Tangology 101](https://tangology101.com/main.cfm/id/983)) |
 
-The salsa bass is a poor guide at first. It usually skips the 1 ([SalsaCoach](https://mysalsacoach.com/learn/salsa-instruments/)).
+The salsa bass is a poor guide at first. It usually skips the 1 ([SalsaCoach](https://mysalsacoach.com/learn/salsa-instruments/)). In the typical pattern it plays on the "and" of 2 and on 4, then again on the "and" of 6 and on 8. The note on 4 or 8 already belongs to the chord that comes next ([Smithsonian Folkways, p. 19](https://folkways-media.si.edu/docs/folkways/lessons/SFLN069_teacher_guide.pdf), which counts in fours).
 
 ## How it varies
 
@@ -49,6 +49,7 @@ Some ideas to try:
 ## Listen to
 
 - **Salsa:** [SalsaCoach listening lab](https://mysalsacoach.com/learn/listening-lab/), a practice band where you can switch the bell, congas, bass, güiro and clave on and off
+- **Salsa, a song:** [Héctor Lavoe, "Mi Gente"](https://music.apple.com/us/album/mi-gente/1466317309?i=1466317572), *La Voz* (1975), written by Johnny Pacheco. A Smithsonian lesson has students clap the steady beat with the cowbell in the *coro*, the call-and-response part, and starts the recording at about 1:15 for it ([teacher's guide, pp. 16–20](https://folkways-media.si.edu/docs/folkways/lessons/SFLN069_teacher_guide.pdf)). The guide does not say which version it uses, so the time may differ here (unverified).
 - **Bachata:** [Salsa Vida instrument mixer](https://www.salsavida.com/articles/bachata-instruments/), where you can play the güira alone and change between derecho and majao
 - **Bachata, a song:** [Romeo Santos, "Propuesta indecente"](https://music.apple.com/us/album/propuesta-indecente/804225637?i=804225726), *Fórmula, Vol. 2*. One measurement gives about 123 BPM ([Bachata Czech Republic](https://bachataczechrepublic.com/journal/bachata-musicality-instruments)).
 - **Tango:** [Carlos Di Sarli, "Bahía Blanca"](https://music.apple.com/us/album/bah%C3%ADa-blanca/385905924?i=385905925). Di Sarli recorded for many years, so other versions may sound different.
@@ -61,7 +62,7 @@ Ten minutes, no partner.
 2. Tap your finger with it for one minute.
 3. Walk in place to the same pulse.
 4. Switch the other instruments on, one at a time, and keep walking.
-5. Put on a song you know. Find the beat, then turn the volume down for five seconds and up again. Are you still on it?
+5. Put on a song you know, or "Mi Gente" for salsa. Find the beat, then turn the volume down for five seconds and up again. Are you still on it?
 
 ## Check yourself
 
@@ -81,6 +82,8 @@ Ten minutes, no partner.
 ## Sources
 
 - [How to count salsa music](https://mysalsacoach.com/learn/how-to-count-salsa-music/), [How to find the 1](https://mysalsacoach.com/learn/how-to-find-the-1/) and [Salsa instruments](https://mysalsacoach.com/learn/salsa-instruments/), SalsaCoach
+- [Fiesta Means Dancing, teacher's guide](https://folkways-media.si.edu/docs/folkways/lessons/SFLN069_teacher_guide.pdf), Smithsonian Folkways, 2023: salsa bass, "Mi Gente"
+- [La Voz](https://fania.com/record/la-voz/), Fania: album and year of "Mi Gente"
 - [Bachata instruments](https://www.salsavida.com/articles/bachata-instruments/), Takeshi Young, Salsa Vida
 - [Bachata musicality](https://bachataczechrepublic.com/journal/bachata-musicality-instruments), Jorge y Mónica, dance teachers
 - [The structure of Argentine tango, part 2](https://tangology101.com/main.cfm/id/983), Tangology 101, 2013

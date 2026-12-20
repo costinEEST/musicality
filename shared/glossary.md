@@ -8,6 +8,7 @@ One line per term, in alphabetical order. Link the term to its note when there i
 | [Bombo](../salsa/music/clave.md#how-it-works) | Salsa | The second stroke on the three side of the clave; elsewhere, also a type of drum |
 | [Clave](../salsa/music/clave.md) | Salsa | A repeating five-stroke pattern that organises the music; also the pair of sticks that plays it |
 | [Clave neutral](../salsa/music/clave.md#how-to-hear-it) | Salsa | Said of a pattern that fits either side of the clave |
+| [Coro](music/find-the-beat.md#listen-to) | Salsa | The chorus, where short repeated lines answer the lead singer |
 | [Derecho](music/find-the-beat.md#how-it-varies) | Bachata | The basic feel, with the güira also playing between the beats |
 | [Güira](music/find-the-beat.md#how-to-hear-it) | Bachata | Metal scraper that keeps time |
 | [Majao](music/find-the-beat.md#how-it-varies) | Bachata | A feel where güira and bongó stress the four main beats |
