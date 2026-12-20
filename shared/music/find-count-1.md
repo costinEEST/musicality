@@ -46,7 +46,7 @@ Listen for phrases instead of a 1. A typical phrase is four bars, or eight walki
 
 - **On1 and On2** are both counted from the same 1 in the music. What changes is the beat you break on ([SalsaCoach](https://mysalsacoach.com/learn/how-to-find-the-1/)).
 - **Some songs shift.** An extra bar moves the 1 by four counts, as in Eddie Palmieri's ["Bilongo"](../../salsa/music/clave.md#listen-to). If your count suddenly feels wrong, it may be the song.
-- **Teachers differ on the bachata bass.** One source puts a note on the "and" of 2, another does not ([Salsa Vida](https://www.salsavida.com/articles/bachata-instruments/), [Bachata Czech Republic](https://bachataczechrepublic.com/journal/bachata-musicality-instruments)). Both have a note on 1.
+- **Teachers differ on the bachata bass.** One source puts a note on the "and" of 2, another does not ([Salsa Vida](https://www.salsavida.com/articles/bachata-instruments/), [Bachata Czech Republic](https://bachataczechrepublic.com/journal/bachata-musicality-instruments)). Both have a note on 1. The bass changes pattern between [derecho and majao](../../bachata/music/derecho-majao-mambo.md), and in both it has a note on the "and" of 2 ([iASO Records](https://www.iasorecords.com/release/bachata-breakdown-en-vivo)), so the sources may describe different sections.
 
 ## In the dance
 
@@ -93,6 +93,7 @@ Ten minutes, no partner.
 - [How to find the 1](https://mysalsacoach.com/learn/how-to-find-the-1/), SalsaCoach
 - [Against clave](https://sonycasino.com/2015/06/20/against-clave-why-this-instrument-may-not-be-the-best-one-in-helping-you-keep-a-beat), Son y Casino, 2015
 - [Bachata instruments](https://www.salsavida.com/articles/bachata-instruments/), Takeshi Young, Salsa Vida
+- [Bachata Breakdown En Vivo](https://www.iasorecords.com/release/bachata-breakdown-en-vivo), iASO Records: bass in derecho and majao
 - [Bachata rhythms](https://beatlab.app/en/bachata/), BeatLab
 - [Bachata musicality](https://bachataczechrepublic.com/journal/bachata-musicality-instruments), Jorge y Mónica, dance teachers
 - [The structure of Argentine tango, part 2](https://tangology101.com/main.cfm/id/983), Tangology 101, 2013

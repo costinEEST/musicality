@@ -21,6 +21,7 @@ tango/
   practice/       exercises that connect hearing to movement
 shared/           what applies to more than one dance, and comparisons
   glossary.md
+interactive/      pages to hear and try a concept: HTML, CSS, JavaScript and SVG only
 ```
 
 ## Adding content
@@ -36,3 +37,5 @@ python3 .claude/skills/curate/scripts/check_notes.py
 ```
 
 Link to recordings, videos and articles instead of storing copies here, and do not paste lyrics.
+
+The [interactive pages](interactive/README.md) open in a browser from a clone of the repository. GitHub only shows their source.

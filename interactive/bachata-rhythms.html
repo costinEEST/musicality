@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Bachata rhythms: derecho, majao, mambo</title>
+<style>
+:root {
+  --bg-light: #fbfaf7;  --bg-dark: #16171b;
+  --fg-light: #1d1d1f;  --fg-dark: #ececf0;
+  --muted-light: #5f5f66; --muted-dark: #a3a3ad;
+  --line-light: #d9d6cf; --line-dark: #34353c;
+  --panel-light: #ffffff; --panel-dark: #202127;
+  --accent-light: #b4380e; --accent-dark: #ff9466;
+  --low-light: #1f5fa8;  --low-dark: #7fb4ff;
+  --now-light: #fde9b0;  --now-dark: #4a3f1c;
+
+  --bg: var(--bg-light); --fg: var(--fg-light); --muted: var(--muted-light);
+  --line: var(--line-light); --panel: var(--panel-light);
+  --accent: var(--accent-light); --low: var(--low-light); --now: var(--now-light);
+  @media (prefers-color-scheme: dark) {
+    --bg: var(--bg-dark); --fg: var(--fg-dark); --muted: var(--muted-dark);
+    --line: var(--line-dark); --panel: var(--panel-dark);
+    --accent: var(--accent-dark); --low: var(--low-dark); --now: var(--now-dark);
+  }
+  @supports (color: light-dark(white, black)) {
+    --bg: light-dark(var(--bg-light), var(--bg-dark));
+    --fg: light-dark(var(--fg-light), var(--fg-dark));
+    --muted: light-dark(var(--muted-light), var(--muted-dark));
+    --line: light-dark(var(--line-light), var(--line-dark));
+    --panel: light-dark(var(--panel-light), var(--panel-dark));
+    --accent: light-dark(var(--accent-light), var(--accent-dark));
+    --low: light-dark(var(--low-light), var(--low-dark));
+    --now: light-dark(var(--now-light), var(--now-dark));
+  }
+  color-scheme: light dark;
+  accent-color: var(--accent);
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0 auto; max-width: 62rem; padding: 1.5rem 1rem 4rem;
+  font: 1rem/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: var(--bg); color: var(--fg);
+}
+h1 { font-size: 1.6rem; margin: 0 0 .25rem; }
+h2 { font-size: 1.15rem; margin: 2rem 0 .5rem; }
+p, li { max-width: 46rem; }
+a { color: var(--accent); }
+.muted { color: var(--muted); }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: .6rem; padding: 1rem; }
+.row { display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: center; }
+button {
+  font: inherit; padding: .4rem .8rem; border-radius: .4rem; cursor: pointer;
+  border: 1px solid var(--line); background: var(--bg); color: var(--fg);
+}
+button[aria-pressed="true"] { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+button.big { font-weight: 600; min-width: 6rem; }
+button:focus-visible, input:focus-visible { outline: 3px solid var(--low); outline-offset: 2px; }
+.seg { display: inline-flex; gap: 0; }
+.seg button { border-radius: 0; margin-left: -1px; }
+.seg button:first-child { border-radius: .4rem 0 0 .4rem; margin-left: 0; }
+.seg button:last-child { border-radius: 0 .4rem .4rem 0; }
+label { display: inline-flex; gap: .4rem; align-items: center; }
+
+/* The grid: an instrument column, then 16 eighth notes (two bars, eight dancer counts). */
+.scroll { overflow-x: auto; }
+.grid {
+  display: grid; grid-template-columns: 9.5rem repeat(16, minmax(1.9rem, 1fr));
+  gap: 2px; min-width: 42rem; margin-top: .75rem;
+}
+.grid .head { text-align: center; font-size: .85rem; color: var(--muted); padding: .2rem 0; }
+.grid .head.beat { color: var(--fg); font-weight: 700; }
+.grid .head.now, .grid .cell.now { background: var(--now); }
+.grid .name { display: flex; gap: .35rem; align-items: center; font-size: .9rem; padding-right: .3rem; }
+.grid .name button { padding: .1rem .4rem; font-size: .75rem; }
+.cell {
+  height: 2.2rem; border-radius: .25rem; border: 1px solid var(--line);
+  display: grid; place-items: center; font-size: .7rem; font-weight: 700; color: var(--bg);
+}
+.cell.bar { border-left: 3px solid var(--muted); }
+.cell .mark { display: block; border-radius: 50%; }
+.cell.light .mark { width: .5rem; height: .5rem; background: var(--muted); }
+.cell.hit .mark   { width: 1.1rem; height: 1.1rem; background: var(--accent); }
+.cell.low .mark   { width: 1.1rem; height: 1.1rem; background: var(--low); border-radius: .15rem; }
+.cell.long .mark  { width: 1.6rem; height: .6rem; background: var(--accent); border-radius: .3rem; }
+.cell.free { background: repeating-linear-gradient(45deg, transparent 0 4px, var(--line) 4px 6px); }
+.cell.illus { border-style: dashed; border-color: var(--muted); }
+.cell.double .mark { box-shadow: .55rem 0 0 var(--accent); width: .55rem; height: .55rem; transform: translateX(-.28rem); }
+.grid.hide .cell .mark { visibility: hidden; }
+.grid.hide .cell { background: none; border-style: solid; border-color: var(--line); }
+.legend { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; font-size: .85rem; margin-top: .6rem; }
+.legend span { display: inline-flex; gap: .35rem; align-items: center; }
+.legend .cell { width: 1.8rem; height: 1.4rem; }
+
+.section-name { font-size: 1.3rem; font-weight: 700; min-width: 8rem; }
+.count { font-size: 2rem; font-weight: 800; font-variant-numeric: tabular-nums; min-width: 2.5rem; text-align: center; }
+.score { font-variant-numeric: tabular-nums; }
+.note { border-left: 4px solid var(--low); padding: .4rem .8rem; margin: .8rem 0; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<p class="muted"><a href="../bachata/music/derecho-majao-mambo.md">Back to the note: derecho, majao and mambo</a></p>
+<h1>Bachata rhythms: derecho, majao, mambo</h1>
+<p>A bachata band moves between three rhythms. Switch between them and hear what changes. The tempo stays the same: only the pattern each instrument plays changes. Headphones help, and laptop speakers lose most of the bass.</p>
+<p class="muted">This groove is synthesized in your browser and follows the patterns that iASO Records describes in <a href="https://www.iasorecords.com/release/bachata-breakdown-en-vivo">Bachata Breakdown En Vivo</a>. Real bands vary them. Where iASO says a part is improvised, the grid says so.</p>
+
+<div class="panel">
+  <div class="row">
+    <button id="play" class="big" type="button" aria-pressed="false">Play</button>
+    <div class="seg" role="group" aria-label="Rhythm">
+      <button type="button" data-rhythm="derecho" aria-pressed="true">Derecho</button>
+      <button type="button" data-rhythm="majao" aria-pressed="false">Majao</button>
+      <button type="button" data-rhythm="mambo" aria-pressed="false">Mambo</button>
+    </div>
+    <label>Tempo <input id="bpm" type="range" min="90" max="160" step="1" value="125"> <output id="bpmOut" for="bpm">125</output> BPM</label>
+  </div>
+  <div class="row" style="margin-top:.6rem">
+    <label><input id="stayDerecho" type="checkbox"> In majao, bass and rhythm guitar stay in derecho</label>
+    <label><input id="clickOne" type="checkbox"> Click on count 1</label>
+    <span class="row" aria-live="off"><span class="muted">Count</span> <span id="count" class="count">–</span></span>
+  </div>
+
+  <div class="scroll"><div id="grid" class="grid" aria-label="Rhythm grid: what each instrument plays on each count"></div></div>
+  <div class="legend">
+    <span><span class="cell hit"><span class="mark"></span></span> stroke</span>
+    <span><span class="cell light"><span class="mark"></span></span> light stroke</span>
+    <span><span class="cell low"><span class="mark"></span></span> low drum, or a bass note</span>
+    <span><span class="cell long"><span class="mark"></span></span> longer note or scrape</span>
+    <span><span class="cell hit double"><span class="mark"></span></span> two quick notes</span>
+    <span><span class="cell illus"></span> dashed: one possible version of an improvised part</span>
+  </div>
+  <p id="rhythmNote" class="note"></p>
+</div>
+
+<h2>Which rhythm is it?</h2>
+<p>The page plays four bars of güira and bongó in a rhythm it picks at random. Name it. Listen for the "ands" between the counts: are they played?</p>
+<div class="panel">
+  <div class="row">
+    <button id="quizPlay" class="big" type="button">New question</button>
+    <div class="seg" role="group" aria-label="Your answer">
+      <button type="button" data-answer="derecho" disabled>Derecho</button>
+      <button type="button" data-answer="majao" disabled>Majao</button>
+      <button type="button" data-answer="mambo" disabled>Mambo</button>
+    </div>
+    <label><input id="quizBand" type="checkbox"> Whole band</label>
+    <span class="score" id="score">0 of 0</span>
+  </div>
+  <p id="quizResult" role="status" aria-live="polite"></p>
+</div>
+
+<h2>Hear the changes</h2>
+<p>A made-up song in the common order: verse in derecho, chorus in majao, and a mambo before the last chorus. Each section lasts eight bars, which is four groups of eight counts. Hide the names to test yourself, and say the rhythm out loud each time it changes. Real songs vary: some skip the majao, and some start with the mambo.</p>
+<div class="panel">
+  <div class="row">
+    <button id="songPlay" class="big" type="button" aria-pressed="false">Play song</button>
+    <label><input id="hideNames" type="checkbox"> Hide the names</label>
+    <span class="section-name" id="songSection" aria-live="polite">–</span>
+    <span class="muted" id="songPos"></span>
+  </div>
+</div>
+
+<h2>Sources</h2>
+<ul>
+  <li><a href="https://www.iasorecords.com/release/bachata-breakdown-en-vivo">Bachata Breakdown En Vivo</a>, iASO Records: what each instrument plays in each rhythm</li>
+  <li><a href="https://www.ubisoft.com/en-us/game/rocksmith/plus/news-updates/3DgS3IltlNGQk5RL2CvHgZ/breaking-down-bachata-part-2-percussion">Breaking Down Bachata, Part 2: Percussion</a> and <a href="https://www.ubisoft.com/en-us/game/rocksmith/plus/news-updates/42YP2fih1AY3wVyZhWhLrZ/breaking-down-bachata-part-3-guitars">Part 3: Guitars</a>, Leila Abdul-Rauf, Rocksmith+, 2021</li>
+</ul>
+
+<script>
+"use strict";
+// Steps: 8 eighth notes per bar. Index 0 = 1, 1 = 1&, 2 = 2, 3 = 2&, 4 = 3, 5 = 3&, 6 = 4, 7 = 4&.
+// Kinds: "hit", "light", "low" (low drum or bass note), "long" (longer note or scrape).
+// Bass and guitar notes carry a chord tone: 0 = root, 1 = third, 2 = fifth, 3 = octave.
+const S = (step, kind, extra = {}) => ({ step, kind, ...extra });
+const ALL8 = [0, 1, 2, 3, 4, 5, 6, 7];
+
+const RHYTHMS = {
+  derecho: {
+    note: "Derecho: güira and bongó play every count and every \"and\". The bongó's main strokes are high on 1 and 3 and low on 4, the rest are light. The rhythm guitar plays bass notes on 1, 3 and 4 and muted strums in between. The requinto picks every eighth note, here as a chord broken into 3 + 3 + 2 notes.",
+    guira: ALL8.map(s => S(s, "hit")),
+    bongo: [S(0, "hit"), S(1, "light"), S(2, "light"), S(3, "light"), S(4, "hit"), S(5, "light"), S(6, "low"), S(7, "light")],
+    bass: [S(0, "low", { tone: 0, len: 3 }), S(3, "low", { tone: 2, len: 1 }), S(4, "low", { tone: 0, len: 2 }), S(6, "low", { tone: 2, len: 2 })],
+    segunda: [S(0, "low", { tone: 0 }), S(1, "light"), S(2, "light"), S(3, "light"), S(4, "low", { tone: 2 }), S(5, "light"), S(6, "low", { tone: 0 }), S(7, "light")],
+    requinto: [0, 1, 2, 0, 1, 2, 0, 2].map((t, i) => S(i, "hit", { tone: t + 1 })),
+  },
+  majao: {
+    note: "Majao: güira and bongó drop the \"ands\" and play only the four counts, the güira with longer scrapes. Fewer notes, but it feels heavier. The bass moves to 1, 2, 2&, 4 and 4&, with the weight on 2&. The rhythm guitar holds its strums on 4& and 2&. The requinto plays a repeating, syncopated groove of the player's own. The one shown is an example, not a fixed pattern.",
+    noteStay: "Majao, with the bass and rhythm guitar still in derecho, as they often are in choruses: only the güira and bongó have changed. They drop the \"ands\" and play the four counts, the güira with longer scrapes. Listen to the güira, not the bass, to hear the change. The requinto groove shown is an example.",
+    guira: [0, 2, 4, 6].map(s => S(s, "long")),
+    bongo: [S(0, "hit"), S(2, "hit"), S(4, "hit"), S(6, "low")],
+    bass: [S(0, "low", { tone: 0, len: 1 }), S(2, "low", { tone: 2, len: 1 }), S(3, "low", { tone: 0, len: 3 }), S(6, "low", { tone: 2, len: 1 }), S(7, "low", { tone: 3, len: 1 })],
+    segunda: [S(1, "light"), S(3, "long"), S(4, "low", { tone: 2 }), S(5, "light"), S(6, "low", { tone: 0 }), S(7, "long")],
+    requinto: [S(0, "hit", { tone: 3 }), S(2, "hit", { tone: 2 }), S(3, "hit", { tone: 3 }), S(5, "hit", { tone: 1 }), S(6, "hit", { tone: 2 })],
+    illustrative: ["requinto"],
+  },
+  mambo: {
+    note: "Mambo: the güira plays a merengue pattern, 1, 2, 2&, 3, 4, 4&, heard as two groups of three: 4-4&-1 and 2-2&-3. The other parts are improvised. The bongó, bass, rhythm guitar and requinto shown here are one possible version built from iASO's description, not fixed patterns. The requinto leads with its fastest grooves, more notes than in majao, and nobody sings.",
+    guira: [S(0, "hit"), S(2, "light"), S(3, "light"), S(4, "hit"), S(6, "light"), S(7, "light")],
+    bongo: [S(0, "hit"), S(2, "light"), S(3, "light"), S(4, "low"), S(6, "low"), S(7, "light")],
+    bass: [0, 2, 4, 6].map((s, i) => S(s, "low", { tone: i % 2 ? 2 : 0, len: 1 })).concat([S(7, "low", { tone: 3, len: 1 })]),
+    segunda: [S(1, "light"), S(3, "long"), S(5, "light"), S(7, "long")],
+    requinto: [0, 1, 2, 3, 4, 5, 6, 7].map(i => S(i, "hit", { tone: [3, 2, 1, 2, 3, 2, 1, 0][i], double: i % 2 === 0 })),
+    illustrative: ["bongo", "bass", "segunda", "requinto"],
+  },
+};
+
+// How each kind of stroke is read out by a screen reader, per instrument.
+const WORDS = {
+  guira: { light: "light", long: "long scrape" },
+  bongo: { light: "light", low: "low drum" },
+  bass: { long: "long" },
+  segunda: { low: "bass note", light: "strum", long: "held strum" },
+  requinto: { double: "two quick notes" },
+};
+const INSTRUMENTS = [
+  ["guira", "Güira"], ["bongo", "Bongó"], ["bass", "Bass"], ["segunda", "Rhythm guitar"], ["requinto", "Requinto"],
+];
+// Two chords, one per bar: A minor and E major, a common minor-key pair. Frequencies in Hz.
+const CHORDS = [
+  { root: 110.0, tones: [110.0, 130.81, 164.81, 220.0] },
+  { root: 82.41, tones: [82.41, 103.83, 123.47, 164.81] },
+];
+
+const state = { rhythm: "derecho", playing: false, mode: null, muted: new Set(), solo: null };
+let ctx = null, master = null, noise = null;
+let nextTime = 0, stepIndex = 0, timer = 0;
+const visualQueue = [];
+
+function audio() {
+  if (!ctx) {
+    ctx = new AudioContext();
+    master = ctx.createGain(); master.gain.value = 0.8; master.connect(ctx.destination);
+    noise = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate);
+    const data = noise.getChannelData(0);
+    for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
+  }
+  if (ctx.state === "suspended") ctx.resume();
+  return ctx;
+}
+
+function env(gainNode, t, peak, attack, decay) {
+  gainNode.gain.setValueAtTime(0.0001, t);
+  gainNode.gain.exponentialRampToValueAtTime(peak, t + attack);
+  gainNode.gain.exponentialRampToValueAtTime(0.0001, t + attack + decay);
+}
+
+function guira(t, kind) {
+  const src = ctx.createBufferSource(); src.buffer = noise;
+  const hp = ctx.createBiquadFilter(); hp.type = "highpass"; hp.frequency.value = 5500;
+  const g = ctx.createGain();
+  const long = kind === "long";
+  env(g, t, kind === "light" ? 0.12 : 0.22, long ? 0.04 : 0.004, long ? 0.16 : 0.045);
+  src.connect(hp).connect(g).connect(master);
+  src.start(t, Math.random() * 0.5, 0.3);
+}
+
+function bongo(t, kind) {
+  const o = ctx.createOscillator(); o.type = "sine";
+  const g = ctx.createGain();
+  const f = kind === "low" ? 230 : 410;
+  o.frequency.setValueAtTime(f * 1.25, t);
+  o.frequency.exponentialRampToValueAtTime(f, t + 0.03);
+  env(g, t, kind === "light" ? 0.14 : 0.5, 0.002, kind === "low" ? 0.22 : 0.12);
+  o.connect(g).connect(master); o.start(t); o.stop(t + 0.3);
+}
+
+function pluck(t, freq, peak, decay, type = "triangle", cutoff = 2500) {
+  const o = ctx.createOscillator(); o.type = type; o.frequency.value = freq;
+  const lp = ctx.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = cutoff;
+  const g = ctx.createGain();
+  env(g, t, peak, 0.004, decay);
+  o.connect(lp).connect(g).connect(master); o.start(t); o.stop(t + decay + 0.05);
+}
+
+function play(inst, note, t, bar, stepDur) {
+  const chord = CHORDS[bar % 2];
+  if (inst === "guira") guira(t, note.kind);
+  else if (inst === "bongo") bongo(t, note.kind);
+  else if (inst === "bass") pluck(t, chord.tones[note.tone] / 2, 0.55, Math.max(0.15, note.len * stepDur), "sine", 600);
+  else if (inst === "segunda") {
+    if (note.tone !== undefined) pluck(t, chord.tones[note.tone], 0.3, 0.25, "triangle", 1200);
+    else {
+      const hold = note.kind === "long" ? 0.3 : 0.06;
+      chord.tones.slice(1).forEach((f, i) => pluck(t + i * 0.006, f * 2, 0.07, hold, "sawtooth", 1800));
+    }
+  } else if (inst === "requinto") {
+    pluck(t, chord.tones[note.tone] * 4, 0.16, note.double ? 0.12 : 0.3, "triangle", 4000);
+    if (note.double) pluck(t + stepDur / 2, chord.tones[(note.tone + 1) % 4] * 4, 0.13, 0.12, "triangle", 4000);
+  }
+}
+
+function audible(inst) {
+  if (state.solo) return inst === state.solo;
+  return !state.muted.has(inst);
+}
+
+function patternFor(inst, rhythm) {
+  if (rhythm === "majao" && document.getElementById("stayDerecho").checked && (inst === "bass" || inst === "segunda")) {
+    return RHYTHMS.derecho[inst];
+  }
+  return RHYTHMS[rhythm][inst];
+}
+
+// Song mode: eight bars per section.
+const SONG = ["derecho", "majao", "derecho", "majao", "mambo", "majao"];
+const SONG_NAMES = ["Verse 1, derecho", "Chorus, majao", "Verse 2, derecho", "Chorus, majao", "Mambo", "Last chorus, majao"];
+let quiz = null;
+
+function rhythmAt(index) {
+  if (state.mode === "song") return SONG[Math.floor(index / 64) % SONG.length];
+  if (state.mode === "quiz") return quiz.rhythm;
+  return state.rhythm;
+}
+
+function schedule() {
+  const stepDur = 60 / Number(document.getElementById("bpm").value) / 2;
+  while (nextTime < ctx.currentTime + 0.12) {
+    const step = stepIndex % 8, bar = Math.floor(stepIndex / 8);
+    const rhythm = rhythmAt(stepIndex);
+    for (const [inst] of INSTRUMENTS) {
+      if (state.mode === "quiz" && !quiz.band && inst !== "guira" && inst !== "bongo") continue;
+      if (state.mode !== "quiz" && !audible(inst)) continue;
+      const pattern = patternFor(inst, rhythm);
+      if (pattern === "free") continue;
+      for (const note of pattern) if (note.step === step) play(inst, note, nextTime, bar, stepDur);
+    }
+    if (step === 0 && bar % 2 === 0 && document.getElementById("clickOne").checked && state.mode !== "quiz") {
+      pluck(nextTime, 1760, 0.2, 0.05, "square", 6000);
+    }
+    visualQueue.push({ time: nextTime, index: stepIndex, rhythm });
+    nextTime += stepDur;
+    stepIndex++;
+    if (state.mode === "quiz" && stepIndex >= 32) { stopAudio(); quizAsk(); return; }
+    if (state.mode === "song" && stepIndex >= 64 * SONG.length) { stopAudio(); return; }
+  }
+  timer = setTimeout(schedule, 25);
+}
+
+function startAudio(mode) {
+  stopAudio();
+  audio();
+  state.mode = mode; state.playing = true;
+  stepIndex = 0; nextTime = ctx.currentTime + 0.08;
+  schedule();
+  requestAnimationFrame(draw);
+  updateButtons();
+}
+
+function stopAudio() {
+  clearTimeout(timer);
+  state.playing = false;
+  visualQueue.length = 0;
+  document.querySelectorAll(".now").forEach(e => e.classList.remove("now"));
+  document.getElementById("count").textContent = "–";
+  setHidden(false);
+  updateButtons();
+}
+
+let shownRhythm = null;
+function draw() {
+  if (!state.playing) return;
+  let current = null;
+  while (visualQueue.length && visualQueue[0].time <= ctx.currentTime) current = visualQueue.shift();
+  if (current) {
+    const col = current.index % 16;
+    if (state.mode !== "quiz") {
+      if (state.mode === "song") {
+        setHidden(hiding());
+        if (hiding()) state.rhythm = current.rhythm;
+        else if (current.rhythm !== shownRhythm) setRhythm(current.rhythm, false);
+      }
+      document.querySelectorAll(".now").forEach(e => e.classList.remove("now"));
+      document.querySelectorAll(`[data-col="${col}"]`).forEach(e => e.classList.add("now"));
+    }
+    document.getElementById("count").textContent = col % 2 ? "&" : String(col / 2 + 1);
+    if (state.mode === "song") {
+      const section = Math.floor(current.index / 64);
+      const hide = document.getElementById("hideNames").checked;
+      document.getElementById("songSection").textContent = hide ? "?" : SONG_NAMES[section];
+      document.getElementById("songPos").textContent = `bar ${Math.floor(current.index % 64 / 8) + 1} of 8`;
+    }
+  }
+  requestAnimationFrame(draw);
+}
+
+function buildGrid() {
+  const grid = document.getElementById("grid");
+  grid.replaceChildren();
+  const add = (cls, text = "", attrs = {}) => {
+    const d = document.createElement("div"); d.className = cls; d.textContent = text;
+    for (const [k, v] of Object.entries(attrs)) d.setAttribute(k, v);
+    grid.append(d); return d;
+  };
+  add("head", "");
+  for (let c = 0; c < 16; c++) add(`head${c % 2 ? "" : " beat"}`, c % 2 ? "&" : String(c / 2 + 1), { "data-col": c });
+  for (const [inst, label] of INSTRUMENTS) {
+    const name = add("name", "");
+    const span = document.createElement("span"); span.textContent = label; name.append(span);
+    for (const [kind, text] of [["mute", "Mute"], ["solo", "Solo"]]) {
+      const b = document.createElement("button"); b.type = "button"; b.textContent = text;
+      b.dataset[kind] = inst; b.setAttribute("aria-pressed", "false");
+      b.setAttribute("aria-label", `${text} ${label}`);
+      name.append(b);
+    }
+    for (let c = 0; c < 16; c++) add("cell" + (c === 8 ? " bar" : ""), "", { "data-inst": inst, "data-col": c });
+  }
+}
+
+function paint() {
+  const rhythm = state.rhythm;
+  for (const [inst, label] of INSTRUMENTS) {
+    const pattern = patternFor(inst, rhythm);
+    const words = [];
+    const illus = (RHYTHMS[rhythm].illustrative || []).includes(inst) && pattern === RHYTHMS[rhythm][inst];
+    document.querySelectorAll(`.cell[data-inst="${inst}"]`).forEach(cell => {
+      const c = Number(cell.dataset.col), step = c % 8;
+      cell.className = "cell" + (c === 8 ? " bar" : "");
+      cell.replaceChildren();
+      if (pattern === "free") { cell.classList.add("free"); return; }
+      const note = pattern.find(n => n.step === step);
+      if (note) {
+        cell.classList.add(note.kind);
+        if (note.double) cell.classList.add("double");
+        if (illus) cell.classList.add("illus");
+        const m = document.createElement("span"); m.className = "mark"; cell.append(m);
+        const word = note.double ? WORDS[inst].double : WORDS[inst][note.kind];
+        if (c < 8) words.push((step % 2 ? `${(step - 1) / 2 + 1}&` : String(step / 2 + 1)) + (word ? ` ${word}` : ""));
+      }
+    });
+    const row = document.querySelectorAll(`.cell[data-inst="${inst}"]`);
+    const desc = pattern === "free" ? "improvised, no fixed pattern"
+      : illus ? `one possible version: ${words.join(", ")}` : words.join(", ");
+    row[0].setAttribute("aria-label", `${label}: ${desc}`);
+  }
+  const stay = rhythm === "majao" && document.getElementById("stayDerecho").checked;
+  document.getElementById("rhythmNote").textContent = stay ? RHYTHMS.majao.noteStay : RHYTHMS[rhythm].note;
+}
+
+// While "Hide the names" is on in song mode, nothing on screen may give the rhythm away.
+function hiding() {
+  return state.playing && state.mode === "song" && document.getElementById("hideNames").checked;
+}
+function setHidden(on) {
+  const grid = document.getElementById("grid");
+  if (on === grid.classList.contains("hide")) return;
+  grid.classList.toggle("hide", on);
+  if (on) {
+    document.querySelectorAll("[data-rhythm]").forEach(b => b.setAttribute("aria-pressed", "false"));
+    document.getElementById("rhythmNote").textContent = "Hidden while you listen. Untick \"Hide the names\" to see the patterns again.";
+    INSTRUMENTS.forEach(([inst, label]) => document.querySelector(`.cell[data-inst="${inst}"]`).setAttribute("aria-label", `${label}: hidden while you listen`));
+  } else setRhythm(state.rhythm, false);
+}
+
+function setRhythm(r, fromUser = true) {
+  state.rhythm = r; shownRhythm = r;
+  document.querySelectorAll("[data-rhythm]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.rhythm === r)));
+  paint();
+  if (fromUser && state.mode === "song") stopAudio();
+}
+
+function updateButtons() {
+  const loop = state.playing && state.mode === "loop", song = state.playing && state.mode === "song";
+  const p = document.getElementById("play"); p.textContent = loop ? "Stop" : "Play"; p.setAttribute("aria-pressed", String(loop));
+  const s = document.getElementById("songPlay"); s.textContent = song ? "Stop song" : "Play song"; s.setAttribute("aria-pressed", String(song));
+  document.querySelectorAll("[data-mute]").forEach(b => b.setAttribute("aria-pressed", String(state.muted.has(b.dataset.mute))));
+  document.querySelectorAll("[data-solo]").forEach(b => b.setAttribute("aria-pressed", String(state.solo === b.dataset.solo)));
+  INSTRUMENTS.forEach(([inst]) => document.querySelectorAll(`.cell[data-inst="${inst}"]`).forEach(c => c.style.opacity = audible(inst) ? "" : ".3"));
+}
+
+// Quiz
+let right = 0, asked = 0;
+function quizStart() {
+  const options = Object.keys(RHYTHMS);
+  quiz = { rhythm: options[Math.floor(Math.random() * options.length)], band: document.getElementById("quizBand").checked };
+  document.getElementById("quizResult").textContent = "Listen…";
+  document.querySelectorAll("[data-answer]").forEach(b => { b.disabled = true; b.setAttribute("aria-pressed", "false"); });
+  startAudio("quiz");
+}
+function quizAsk() {
+  document.getElementById("quizResult").textContent = "Which rhythm was it?";
+  document.querySelectorAll("[data-answer]").forEach(b => b.disabled = false);
+  document.querySelector("[data-answer]").focus();
+}
+function quizAnswer(a) {
+  asked++;
+  const ok = a === quiz.rhythm; if (ok) right++;
+  const hints = {
+    derecho: "The güira filled every \"and\".",
+    majao: "The güira played only on the counts, with longer scrapes.",
+    mambo: "The güira played in two groups of three, like a gallop.",
+  };
+  document.getElementById("quizResult").textContent = (ok ? "Right: " : `Not quite. It was ${quiz.rhythm}: `) + hints[quiz.rhythm];
+  document.getElementById("score").textContent = `${right} of ${asked}`;
+  document.querySelectorAll("[data-answer]").forEach(b => { b.disabled = true; b.setAttribute("aria-pressed", String(b.dataset.answer === a)); });
+  document.getElementById("quizPlay").focus();
+}
+
+// Wiring
+buildGrid();
+setRhythm("derecho");
+document.getElementById("play").addEventListener("click", () => state.playing && state.mode === "loop" ? stopAudio() : startAudio("loop"));
+document.getElementById("songPlay").addEventListener("click", () => state.playing && state.mode === "song" ? stopAudio() : startAudio("song"));
+document.querySelectorAll("[data-rhythm]").forEach(b => b.addEventListener("click", () => setRhythm(b.dataset.rhythm)));
+document.getElementById("bpm").addEventListener("input", e => document.getElementById("bpmOut").value = e.target.value);
+document.getElementById("stayDerecho").addEventListener("change", () => { if (!hiding()) paint(); });
+document.getElementById("grid").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.mute) { state.muted.has(b.dataset.mute) ? state.muted.delete(b.dataset.mute) : state.muted.add(b.dataset.mute); }
+  if (b.dataset.solo) state.solo = state.solo === b.dataset.solo ? null : b.dataset.solo;
+  updateButtons();
+});
+document.getElementById("quizPlay").addEventListener("click", quizStart);
+document.querySelectorAll("[data-answer]").forEach(b => b.addEventListener("click", () => quizAnswer(b.dataset.answer)));
+document.getElementById("hideNames").addEventListener("change", () => {
+  if (!state.playing || state.mode !== "song") document.getElementById("songSection").textContent = "–";
+  else setHidden(hiding());
+});
+document.addEventListener("visibilitychange", () => { if (document.hidden && state.playing) stopAudio(); });
+updateButtons();
+</script>
+</body>
+</html>

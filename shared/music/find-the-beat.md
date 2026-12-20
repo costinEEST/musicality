@@ -35,7 +35,7 @@ The salsa bass is a poor guide at first. It usually skips the 1 ([SalsaCoach](ht
 ## How it varies
 
 - **Salsa** feels fast: social dancing is often put at about 160 to 220 BPM in dancer counts ([SalsaCoach](https://mysalsacoach.com/learn/how-to-count-salsa-music/)).
-- **Bachata** changes feel between sections. In *derecho* the güira also plays between the beats. In *majao* it plays only on the beats, with longer strokes ([Salsa Vida](https://www.salsavida.com/articles/bachata-instruments/)).
+- **Bachata** changes feel between sections ([derecho, majao and mambo](../../bachata/music/derecho-majao-mambo.md)). In *derecho* the güira also plays between the beats. In *majao* it plays only on the beats, with longer strokes ([Salsa Vida](https://www.salsavida.com/articles/bachata-instruments/)).
 - **Tango** alternates strong and weak beats. Dancers walk on the strong ones by default, and stepping on a weak one is a choice ([Tango and Chaos](https://draft.tangoandchaos.org/pages/06/06_16_tangocadence1/)). In a bar of four, the strong beats are 1 and 3 ([Tangology 101](https://tangology101.com/main.cfm/id/983)).
 
 ## In the dance

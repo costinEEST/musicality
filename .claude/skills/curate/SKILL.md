@@ -51,6 +51,17 @@ Follow the matching template in [references/templates.md](references/templates.m
 - Say how widely a pattern applies: common practice, one region or period, or one artist's choice. Do not turn a common pattern into a rule.
 - Add a diagram, notation or photograph when it explains something faster than words. Prefer text grids. Put image files in an `images/` folder next to the note, with alt text, and only if you made them or the licence allows reuse. Name the author and licence below the image.
 
+## Interactive pages
+
+When hearing or trying something would teach it faster than reading, add a page to `interactive/`, for example a rhythm grid or a quiz.
+
+- One self-contained `.html` file: CSS, JavaScript and any SVG inside it. No libraries, CDNs, fonts or other files to load, so it works offline when opened from disk.
+- Synthesize sounds with the Web Audio API. Never include recordings or samples you may not share.
+- Every pattern on the page must match the note it serves, with the same sources listed at the bottom of the page. Mark anything improvised or illustrative as such.
+- Support keyboard use, screen readers, dark mode and narrow screens.
+- Link the page from its note and from `interactive/README.md`, and link back to the note from the page.
+- Open the page in a browser and try every control before you finish.
+
 ## Check the facts
 
 - Verify dates, names, places, recording details and rhythm patterns against an independent source. Two pages that repeat each other, or the same origin, count as one.

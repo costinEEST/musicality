@@ -6,11 +6,11 @@ To study in order, follow the [learning path](learning-path.md). For music to pu
 
 ## Music
 
-_No notes yet._
+- [Derecho, majao and mambo](music/derecho-majao-mambo.md) (draft): the three rhythms of a bachata song, how to tell them apart by the güira, and the [interactive grid](../interactive/bachata-rhythms.html) to hear them
 
 ## Instruments
 
-_No notes yet._
+- [The bachata band](instruments/the-band.md) (draft): requinto, segunda, bass, bongó and güira, and what each plays in each rhythm
 
 ## Culture
 
@@ -18,7 +18,7 @@ _No notes yet._
 
 ## Listening
 
-_No notes yet._
+- [Héroe Favorito](listening/heroe-favorito.md) (draft): Romeo Santos, 2017, with times for derecho, majao and mambo
 
 ## Practice
 

@@ -15,6 +15,9 @@ Points that sources for dancers often get wrong or blur. Use them as prompts for
 ## Bachata
 
 - **Derecho, majao and mambo** name rhythmic feels tied to sections of a song. Do not confuse this mambo with the mambo genre or the mambo section in salsa.
+- **Majao has fewer notes, not more.** Güira and bongó drop the off-beats, yet it feels bigger. In choruses the bass and segunda often stay in derecho, so judge by the güira.
+- **The mambo does not speed up** in most recordings, which are made to a metronome. It only sounds faster because more notes are played.
+- **Not every song has all three feels.** Early bachatas often have no majao or mambo.
 - **Güira and güiro** are different instruments: the Dominican güira is metal, the güiro is a gourd.
 - **Requinto** is the lead guitar role in bachata. Elsewhere the word also means a smaller guitar.
 - **Styles of dance and of music.** Dominican, modern and sensual are mainly names for ways of dancing. Check whether a source means the dance or the music.
