@@ -11,7 +11,7 @@
 - [todo] https://sonycasino.com/2015/07/10/musicality-learning-to-play-the-clave-pattern: short post around a video
 - [done] https://sonycasino.com/2016/03/07/la-clave-2-3-o-3-2-entendiendo-la-diferencia-y-sus-aplicaciones: clave note
 - [skipped] https://www.rhythmspirit.com/practice-makes-perfect-clave-and-bell-pattern-exercises.html: shop page for a book
-- [partly] https://folkways-media.si.edu/docs/folkways/lessons/SFLN069_teacher_guide.pdf: found while researching; used for the clave and find the beat. Left: salsa history (pp. 12–18) for salsa/culture, and "Mi Gente" section by section (pp. 18–20) for salsa/listening
+- [partly] https://folkways-media.si.edu/docs/folkways/lessons/SFLN069_teacher_guide.pdf: found while researching; used for the clave, find the beat and "Mi Gente". Left: salsa history (pp. 12–18) for salsa/culture
 
 ## Jason Harry
 

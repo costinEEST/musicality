@@ -18,7 +18,7 @@ _No notes yet._
 
 ## Listening
 
-_No notes yet._
+- [Mi Gente](listening/mi-gente.md) (draft): one song, followed part by part, from the cowbell to the call and response, and why it matters to New York's Puerto Ricans
 
 ## Practice
 
