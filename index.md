@@ -13,6 +13,7 @@ Pages to hear and try a concept. They run in your browser, with no sign-up and n
 | Page | What you can do |
 | --- | --- |
 | [Bachata rhythms](interactive/bachata-rhythms.html) | Hear derecho, majao and mambo on a grid of the five instruments, mute or solo each one, take a quiz, and follow a song that changes rhythm |
+| [Practice player](interactive/practice-player.html) | Open a song from your device, slow it down, loop a passage, count along, and mark where each section starts |
 
 All pages, with the note each one belongs to: [interactive pages](interactive/README.md).
 

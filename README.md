@@ -65,6 +65,12 @@ python3 .claude/skills/curate/scripts/check_notes.py
 
 It checks frontmatter, placement, sources, links and indexes, including the links on the website's home page.
 
+The interactive pages have browser tests, which open each page in headless Chrome or Chromium and drive it:
+
+```bash
+python3 .claude/skills/curate/scripts/test_interactive.py
+```
+
 ## The website
 
 GitHub Pages builds the site from the `main` branch with Jekyll, using the settings in [`_config.yml`](_config.yml). Each push updates it within a few minutes. Notes become web pages, [`index.md`](index.md) is the home page, and the `inbox/` folder is left out.

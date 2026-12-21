@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Practice player: slow down, loop and mark a song</title>
+<style>
+:root {
+  --bg-light: #fbfaf7;  --bg-dark: #16171b;
+  --fg-light: #1d1d1f;  --fg-dark: #ececf0;
+  --muted-light: #5f5f66; --muted-dark: #a3a3ad;
+  --line-light: #d9d6cf; --line-dark: #34353c;
+  --panel-light: #ffffff; --panel-dark: #202127;
+  --accent-light: #b4380e; --accent-dark: #ff9466;
+  --low-light: #1f5fa8;  --low-dark: #7fb4ff;
+  --now-light: #fde9b0;  --now-dark: #4a3f1c;
+
+  --bg: var(--bg-light); --fg: var(--fg-light); --muted: var(--muted-light);
+  --line: var(--line-light); --panel: var(--panel-light);
+  --accent: var(--accent-light); --low: var(--low-light); --now: var(--now-light);
+  @media (prefers-color-scheme: dark) {
+    --bg: var(--bg-dark); --fg: var(--fg-dark); --muted: var(--muted-dark);
+    --line: var(--line-dark); --panel: var(--panel-dark);
+    --accent: var(--accent-dark); --low: var(--low-dark); --now: var(--now-dark);
+  }
+  @supports (color: light-dark(white, black)) {
+    --bg: light-dark(var(--bg-light), var(--bg-dark));
+    --fg: light-dark(var(--fg-light), var(--fg-dark));
+    --muted: light-dark(var(--muted-light), var(--muted-dark));
+    --line: light-dark(var(--line-light), var(--line-dark));
+    --panel: light-dark(var(--panel-light), var(--panel-dark));
+    --accent: light-dark(var(--accent-light), var(--accent-dark));
+    --low: light-dark(var(--low-light), var(--low-dark));
+    --now: light-dark(var(--now-light), var(--now-dark));
+  }
+  color-scheme: light dark;
+  accent-color: var(--accent);
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0 auto; max-width: 62rem; padding: 1.5rem 1rem 4rem;
+  font: 1rem/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: var(--bg); color: var(--fg);
+}
+h1 { font-size: 1.6rem; margin: 0 0 .25rem; }
+h2 { font-size: 1.15rem; margin: 2rem 0 .5rem; }
+p, li { max-width: 46rem; }
+a { color: var(--accent); }
+.muted { color: var(--muted); }
+.small { font-size: .875rem; }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: .6rem; padding: 1rem; }
+.row { display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: center; }
+.row + .row { margin-top: .75rem; }
+button {
+  font: inherit; padding: .4rem .8rem; border-radius: .4rem; cursor: pointer;
+  min-inline-size: 2.5rem; min-block-size: 2.25rem;
+  border: 1px solid var(--line); background: var(--bg); color: var(--fg);
+}
+button[aria-pressed="true"] { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+button:disabled { opacity: .5; cursor: default; }
+button.big { font-weight: 600; min-width: 6rem; }
+button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, canvas:focus-visible, .drop:focus-within {
+  outline: 3px solid var(--low); outline-offset: 2px;
+}
+input, select, textarea {
+  font: inherit; color: var(--fg); background: var(--bg);
+  border: 1px solid var(--line); border-radius: .4rem; padding: .3rem .5rem;
+}
+input[type="range"] { padding: 0; border: 0; background: none; }
+input.time { width: 6.5rem; font-variant-numeric: tabular-nums; }
+input.num { width: 5rem; font-variant-numeric: tabular-nums; }
+label { display: inline-flex; gap: .4rem; align-items: center; }
+.seg { display: inline-flex; gap: 0; }
+.seg button { border-radius: 0; margin-left: -1px; }
+.seg button:first-child { border-radius: .4rem 0 0 .4rem; margin-left: 0; }
+.seg button:last-child { border-radius: 0 .4rem .4rem 0; }
+
+.drop {
+  display: block; border: 2px dashed var(--line); border-radius: .6rem; padding: 1.5rem 1rem;
+  text-align: center; cursor: pointer;
+}
+.drop.over { border-color: var(--accent); background: var(--now); }
+.drop input { display: block; margin: .75rem auto 0; }
+
+video { display: block; width: 100%; max-height: 60vh; background: #000; border-radius: .4rem; margin-bottom: .75rem; }
+video.mirror { transform: scaleX(-1); }
+.file-name { font-weight: 600; overflow-wrap: anywhere; }
+.clock { font-variant-numeric: tabular-nums; font-size: 1.1rem; }
+.wave { position: relative; margin-top: .75rem; }
+canvas { display: block; width: 100%; height: 7rem; border-radius: .4rem; border: 1px solid var(--line); cursor: crosshair; touch-action: none; }
+#seek { width: 100%; margin-top: .35rem; }
+
+.count {
+  font-size: 2.6rem; font-weight: 800; font-variant-numeric: tabular-nums;
+  min-width: 4rem; text-align: center; line-height: 1; padding: .4rem .6rem;
+  border-radius: .5rem; border: 1px solid var(--line);
+}
+.count.one { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+
+.chips { display: flex; flex-wrap: wrap; gap: .4rem; }
+table { border-collapse: collapse; width: 100%; margin-top: .75rem; }
+th, td { text-align: left; padding: .3rem .4rem; border-bottom: 1px solid var(--line); vertical-align: middle; }
+th { font-size: .85rem; color: var(--muted); font-weight: 600; }
+td input.label { width: 100%; min-width: 8rem; }
+td.actions { white-space: nowrap; }
+td.actions button { padding: .2rem .5rem; font-size: .85rem; }
+tr.current td { background: var(--now); }
+textarea { width: 100%; min-height: 8rem; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .9rem; }
+.copy { position: relative; display: inline-flex; align-items: center; gap: .5rem; }
+.tip { font-size: .85rem; color: var(--muted); opacity: 0; transition: opacity .15s; }
+.tip:not(:empty) { opacity: 1; }
+kbd { font: .85rem ui-monospace, Menlo, monospace; border: 1px solid var(--line); border-radius: .25rem; padding: 0 .3rem; }
+.note { border-left: 4px solid var(--low); padding: .4rem .8rem; margin: .8rem 0; }
+[hidden] { display: none !important; }
+@media (pointer: coarse) { button { min-block-size: 2.75rem; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+@media (max-width: 40rem) {
+  .count { font-size: 2rem; }
+  /* Each mark becomes a small card: time and name side by side, the buttons below. */
+  #marksTable thead { display: none; }
+  #marksTable, #marksTable tbody { display: block; }
+  #marksTable tr { display: grid; grid-template-columns: 6.5rem 1fr; gap: .4rem; padding: .5rem 0; border-bottom: 1px solid var(--line); }
+  #marksTable td { display: block; border: 0; padding: 0; }
+  #marksTable td.actions { grid-column: 1 / -1; }
+  td input.label { min-width: 0; }
+}
+</style>
+</head>
+<body>
+<p class="muted"><a href="../shared/music/find-count-1.html" data-note="../shared/music/find-count-1.md">Back to the note: find count 1</a></p>
+<h1>Practice player</h1>
+<p>Open a song or a dance video from your device. Slow it down without changing the pitch, loop a passage, tap the beat to count along, and mark where each section starts. It works for salsa, bachata and tango, or any other music.</p>
+<p class="muted small">Your file stays on your device: the page plays it in the browser and sends it nowhere. Your marks are saved in this browser only.</p>
+
+<h2>1. Open a recording</h2>
+<label class="drop panel" id="drop">
+  <span><strong>Choose a song or video</strong>, or drop it here</span>
+  <input id="file" type="file" accept="audio/*,video/*">
+</label>
+<p id="loadStatus" class="muted small" role="status"></p>
+
+<div id="player" hidden>
+<h2>2. Listen</h2>
+<div class="panel">
+  <video id="media" playsinline preload="auto" hidden></video>
+  <div class="row">
+    <span class="file-name" id="fileName"></span>
+    <span class="clock"><span id="now">0:00.0</span> / <span id="dur">0:00</span></span>
+  </div>
+  <div class="wave">
+    <canvas id="wave" aria-hidden="true"></canvas>
+    <input id="seek" type="range" min="0" max="0" step="0.1" value="0" aria-label="Position in the recording">
+  </div>
+  <p class="muted small">Click the waveform to jump there. Drag across it to loop that part.</p>
+  <div class="row">
+    <button id="play" class="big" type="button" aria-pressed="false">Play</button>
+    <button id="back5" type="button" aria-label="Back 5 seconds">−5 s</button>
+    <button id="fwd5" type="button" aria-label="Forward 5 seconds">+5 s</button>
+    <label id="mirrorLabel" hidden><input id="mirror" type="checkbox"> Mirror the video</label>
+  </div>
+  <div class="row">
+    <span>Speed</span>
+    <div class="seg" role="group" aria-label="Speed">
+      <button type="button" data-rate="1" aria-pressed="true">1×</button>
+      <button type="button" data-rate="0.9" aria-pressed="false">0.9×</button>
+      <button type="button" data-rate="0.75" aria-pressed="false">0.75×</button>
+      <button type="button" data-rate="0.6" aria-pressed="false">0.6×</button>
+      <button type="button" data-rate="0.5" aria-pressed="false">0.5×</button>
+    </div>
+    <label>Fine <input id="rate" type="range" min="0.25" max="1.5" step="0.05" value="1"> <output id="rateOut" for="rate">1.00×</output></label>
+    <label><input id="keepPitch" type="checkbox" checked> Keep the pitch</label>
+  </div>
+</div>
+
+<h2>3. Loop a passage</h2>
+<div class="panel">
+  <div class="row">
+    <label>From <input id="loopA" class="time" type="text" inputmode="decimal" placeholder="0:00.0" aria-describedby="timeHelp"></label>
+    <button id="setA" type="button">Set to now</button>
+    <label>To <input id="loopB" class="time" type="text" inputmode="decimal" placeholder="0:00.0" aria-describedby="timeHelp"></label>
+    <button id="setB" type="button">Set to now</button>
+  </div>
+  <div class="row">
+    <button id="loop" class="big" type="button" aria-pressed="false">Loop</button>
+    <button id="clearLoop" type="button">Clear</button>
+    <span id="loopStatus" class="muted small" role="status"></span>
+  </div>
+  <p id="timeHelp" class="muted small">Times as minutes:seconds, such as 1:05.5, or seconds, such as 65.5.</p>
+</div>
+
+<h2>4. Count along</h2>
+<div class="panel">
+  <p class="small">While the music plays, tap the beat with the button or the <kbd>T</kbd> key, eight times or more. When you hear a 1, press “This is 1”. The page then counts with the song, and can click on every beat so you can check it.</p>
+  <div class="row">
+    <button id="tap" class="big" type="button">Tap</button>
+    <label>Tempo <input id="bpm" class="num" type="number" min="30" max="300" step="0.1" placeholder="BPM"> BPM</label>
+    <button id="isOne" type="button">This is 1</button>
+    <div class="seg" role="group" aria-label="Move the count">
+      <button id="earlier" type="button" aria-label="Move the count earlier">◀ Earlier</button>
+      <button id="later" type="button" aria-label="Move the count later">Later ▶</button>
+    </div>
+  </div>
+  <div class="row">
+    <span class="count" id="count" aria-hidden="true">–</span>
+    <label><input id="click" type="checkbox"> Click on each beat, louder on 1</label>
+    <span id="countStatus" class="muted small" role="status"></span>
+  </div>
+  <p class="muted small">The tempo is the song's own, whatever the speed. A live band speeds up and slows down a little, so the count can drift: tap again, or move it with Earlier and Later. Salsa and bachata dancers count to eight. In tango, use it to count the walking steps of a phrase.</p>
+</div>
+
+<h2>5. Mark the sections</h2>
+<div class="panel">
+  <div class="row">
+    <label>Dance
+      <select id="dance">
+        <option value="salsa">Salsa</option>
+        <option value="bachata">Bachata</option>
+        <option value="tango">Tango</option>
+        <option value="other">Other</option>
+      </select>
+    </label>
+    <button id="addMark" type="button">Add a mark now</button>
+  </div>
+  <div class="row">
+    <span class="small muted" id="chipsLabel">Mark now as</span>
+    <div class="chips" id="chips" role="group" aria-labelledby="chipsLabel"></div>
+  </div>
+  <p class="muted small">The names are suggestions. Edit any name or time in the list below.</p>
+  <table id="marksTable" hidden>
+    <thead><tr><th scope="col">Time</th><th scope="col">Name</th><th scope="col">Actions</th></tr></thead>
+    <tbody id="marks"></tbody>
+  </table>
+  <p id="noMarks" class="muted small">No marks yet.</p>
+  <div class="row"><button id="clearMarks" type="button" hidden>Delete all marks</button></div>
+</div>
+
+<h2>6. Copy the marks into a note</h2>
+<div class="panel">
+  <div class="row">
+    <label>Format
+      <select id="format">
+        <option value="table">Table, as in the listening notes</option>
+        <option value="list">List</option>
+      </select>
+    </label>
+    <span class="copy">
+      <button id="copy" type="button">Copy</button>
+      <span class="tip" id="copyTip" role="status"></span>
+    </span>
+  </div>
+  <p class="muted small">Times keep hundredths of a second, so pasting them back puts each mark where it was. The listening notes give whole seconds: drop the decimals there.</p>
+  <label class="small" for="export">Markdown</label>
+  <textarea id="export" readonly></textarea>
+  <details>
+    <summary>Paste marks back in</summary>
+    <p class="small">Paste lines that start with a time, such as <code>- 0:18 Verse</code> or a table row. They are added to your marks.</p>
+    <label class="small" for="import">Lines to read</label>
+    <textarea id="import"></textarea>
+    <div class="row"><button id="doImport" type="button">Add these marks</button> <span id="importStatus" class="muted small" role="status"></span></div>
+  </details>
+</div>
+</div>
+
+<h2>Keyboard</h2>
+<p class="small">When the focus is not in a text field: <kbd>Space</kbd> play or pause, <kbd>←</kbd> <kbd>→</kbd> five seconds back or forward, <kbd>T</kbd> tap, <kbd>1</kbd> this is 1, <kbd>M</kbd> add a mark, <kbd>A</kbd> and <kbd>B</kbd> set the loop, <kbd>L</kbd> loop on or off.</p>
+
+<h2>Use it with the notes</h2>
+<ul>
+  <li><a href="../shared/music/find-the-beat.html" data-note="../shared/music/find-the-beat.md">Find the beat</a>: tap along until the tempo settles.</li>
+  <li><a href="../shared/music/find-count-1.html" data-note="../shared/music/find-count-1.md">Find count 1</a>: press “This is 1”, then check it at the next change of section.</li>
+  <li><a href="../bachata/music/derecho-majao-mambo.html" data-note="../bachata/music/derecho-majao-mambo.md">Derecho, majao and mambo</a>: mark where each rhythm starts, then copy the table into a listening note.</li>
+</ul>
+<p class="muted small">The loop and marks follow the lesson player of <a href="https://github.com/JonathanTGold/bachata-library">DanceLab</a> by Jonathan Gold. No code is copied from it.</p>
+
+<script>
+"use strict";
+// Links to notes point at the website's HTML pages. Opened from disk, there are only the .md files.
+if (!location.protocol.startsWith("http")) document.querySelectorAll("a[data-note]").forEach(a => a.href = a.dataset.note);
+
+const $ = id => document.getElementById(id);
+const media = $("media");
+const LABELS = {
+  salsa: ["Intro", "Verse", "Chorus", "Montuno", "Mambo", "Break", "End"],
+  bachata: ["Intro", "Derecho", "Majao", "Mambo", "Break", "End"],
+  tango: ["Intro", "A", "B", "Variación", "End"],
+  other: ["Intro", "Verse", "Chorus", "Break", "End"],
+};
+
+const state = { key: null, url: null, marks: [], a: null, b: null, loop: false, bpm: null, offset: null, phase: null, dance: "salsa" };
+let peaks = null;          // Float32Array of [min, max] pairs, or null when the audio could not be decoded
+let taps = [];             // media times of recent taps
+let audio = null;          // AudioContext for the click, made on the first gesture
+let lastBeat = null;       // last beat index the click was scheduled for
+let loadId = 0;            // the newest load; an older one stops when it sees a newer id
+
+// ---------- times ----------
+function fmt(t, decimals = 1, trim = false) {
+  if (!Number.isFinite(t)) return "–";
+  const scale = 10 ** decimals;
+  // Whole seconds round down, as a clock does; fractions round to the nearest, before minutes and seconds are split.
+  const units = decimals ? Math.round(Math.max(0, t) * scale) : Math.floor(Math.max(0, t));
+  const m = Math.floor(units / (60 * scale));
+  let ss = ((units - m * 60 * scale) / scale).toFixed(decimals).padStart(decimals ? decimals + 3 : 2, "0");
+  if (trim && decimals) ss = ss.replace(/\.?0+$/, "");
+  return `${m}:${ss}`;
+}
+function parseTime(text) {
+  text = String(text).trim().replace(",", ".");
+  if (!text) return null;
+  const m = text.match(/^(?:(\d+):)?(\d+(?:\.\d+)?)$/);
+  if (!m) return null;
+  const t = (m[1] ? Number(m[1]) * 60 : 0) + Number(m[2]);
+  return Number.isFinite(t) ? t : null;
+}
+const clampT = t => Math.min(Math.max(0, t), media.duration || 0);
+
+// ---------- saving ----------
+function save() {
+  if (!state.key) return;
+  const { marks, a, b, bpm, offset, phase, dance } = state;
+  try { localStorage.setItem(state.key, JSON.stringify({ marks, a, b, bpm, offset, phase, dance })); } catch { /* storage full or blocked: marks still work for this visit */ }
+}
+function restore() {
+  let saved = null;
+  try { saved = JSON.parse(localStorage.getItem(state.key) || "null"); } catch { saved = null; }
+  Object.assign(state, { marks: [], a: null, b: null, loop: false, bpm: null, offset: null, phase: null });
+  if (saved) {
+    state.marks = Array.isArray(saved.marks) ? saved.marks.filter(m => Number.isFinite(m.t)).map(m => ({ t: m.t, label: String(m.label || "") })) : [];
+    for (const k of ["a", "b", "bpm", "offset", "phase"]) state[k] = Number.isFinite(saved[k]) ? saved[k] : null;
+    if (LABELS[saved.dance]) state.dance = saved.dance;
+  }
+}
+
+// ---------- loading ----------
+async function load(file) {
+  if (!file) return;
+  const id = ++loadId;
+  if (!/^(audio|video)\//.test(file.type) && !/\.(mp3|m4a|aac|wav|ogg|oga|opus|flac|mp4|m4v|mov|webm)$/i.test(file.name)) {
+    $("loadStatus").textContent = `“${file.name}” does not look like a song or a video.`;
+    return;
+  }
+  media.pause();
+  if (state.url) URL.revokeObjectURL(state.url);
+  state.url = URL.createObjectURL(file);
+  state.key = `practice-player:${file.name}:${file.size}`;
+  restore();
+  taps = []; lastBeat = null; peaks = null;
+  const isVideo = file.type.startsWith("video/") || /\.(mp4|m4v|mov|webm)$/i.test(file.name);
+  media.hidden = !isVideo;
+  $("mirrorLabel").hidden = !isVideo;
+  media.src = state.url;
+  $("fileName").textContent = file.name;
+  $("player").hidden = false;
+  $("loadStatus").textContent = `Opened “${file.name}”. Reading the waveform…`;
+  $("dance").value = state.dance;
+  renderChips(); renderMarks(); renderLoop(); renderTempo(); applyRate();
+  await new Promise(resolve => {
+    if (media.readyState >= 1) resolve();
+    else {
+      media.addEventListener("loadedmetadata", resolve, { once: true });
+      media.addEventListener("error", resolve, { once: true });
+      media.addEventListener("emptied", resolve, { once: true }); // a newer file replaced this one
+    }
+  });
+  if (id !== loadId) return;
+  if (media.error) { $("loadStatus").textContent = `This browser cannot play “${file.name}”. Try an MP3 or M4A file.`; return; }
+  $("seek").max = media.duration;
+  $("dur").textContent = fmt(media.duration, 0);
+  draw();
+  const read = await readPeaks(file);
+  if (id !== loadId) return;
+  peaks = read;
+  $("loadStatus").textContent = peaks
+    ? `Opened “${file.name}”, ${fmt(media.duration, 0)} long.`
+    : `Opened “${file.name}”. The waveform could not be drawn, so the bar shows the time only.`;
+  draw();
+}
+
+// Decode the whole file once to draw its waveform: 1600 columns of min and max.
+async function readPeaks(file) {
+  if (file.size > 300e6) return null;
+  try {
+    const data = await file.arrayBuffer();
+    const ctx = new OfflineAudioContext(1, 1, 44100);
+    const buffer = await ctx.decodeAudioData(data);
+    const cols = 1600, out = new Float32Array(cols * 2);
+    const chans = Array.from({ length: Math.min(buffer.numberOfChannels, 2) }, (_, i) => buffer.getChannelData(i));
+    const per = Math.max(1, Math.floor(buffer.length / cols));
+    for (let c = 0; c < cols; c++) {
+      let lo = 0, hi = 0;
+      const start = c * per, end = Math.min(buffer.length, start + per);
+      for (let i = start; i < end; i += 4) {
+        let v = 0;
+        for (const ch of chans) v += ch[i];
+        v /= chans.length;
+        if (v < lo) lo = v; else if (v > hi) hi = v;
+      }
+      out[c * 2] = lo; out[c * 2 + 1] = hi;
+    }
+    let max = 0;
+    for (const v of out) max = Math.max(max, Math.abs(v));
+    if (max > 0) for (let i = 0; i < out.length; i++) out[i] /= max;
+    return out;
+  } catch {
+    return null;
+  }
+}
+
+$("file").addEventListener("change", e => load(e.target.files[0]));
+const drop = $("drop");
+for (const type of ["dragenter", "dragover"]) drop.addEventListener(type, e => { e.preventDefault(); drop.classList.add("over"); });
+for (const type of ["dragleave", "drop"]) drop.addEventListener(type, () => drop.classList.remove("over"));
+// A file dropped anywhere opens here, instead of the browser leaving the page to show it.
+window.addEventListener("dragover", e => e.preventDefault());
+window.addEventListener("drop", e => { e.preventDefault(); load(e.dataTransfer.files[0]); });
+
+// ---------- waveform ----------
+const canvas = $("wave");
+// Custom properties hold light-dark(), which a canvas does not understand: let an element resolve them to rgb().
+const probe = document.createElement("span");
+probe.hidden = true;
+document.body.append(probe);
+const css = name => { probe.style.color = `var(${name})`; return getComputedStyle(probe).color || "#888"; };
+function draw() {
+  const dpr = window.devicePixelRatio || 1;
+  const w = Math.round(canvas.clientWidth * dpr), h = Math.round(canvas.clientHeight * dpr);
+  if (!w || !h) return;
+  if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+  const g = canvas.getContext("2d");
+  const dur = media.duration || 0;
+  const x = t => dur ? (t / dur) * w : 0;
+  const colors = { bg: css("--panel"), fg: css("--fg"), muted: css("--muted"), line: css("--line"), accent: css("--accent"), low: css("--low"), now: css("--now") };
+  g.fillStyle = colors.bg; g.fillRect(0, 0, w, h);
+
+  if (state.a != null && state.b != null && state.b > state.a) {
+    g.fillStyle = colors.now; g.fillRect(x(state.a), 0, x(state.b) - x(state.a), h);
+  }
+  // Count 1 of every group of eight, once the count is set.
+  if (dur && state.bpm && state.offset != null) {
+    const group = 8 * 60 / state.bpm;
+    if (w / (dur / group) > 3 * dpr) {
+      g.fillStyle = colors.line;
+      let t = state.offset - Math.ceil(state.offset / group) * group;
+      for (; t < dur; t += group) if (t >= 0) g.fillRect(x(t), h - 6 * dpr, Math.max(1, dpr), 6 * dpr);
+    }
+  }
+  const played = x(media.currentTime || 0);
+  if (peaks) {
+    const cols = peaks.length / 2, mid = h / 2;
+    for (let px = 0; px < w; px += Math.max(1, Math.round(dpr))) {
+      const c = Math.min(cols - 1, Math.floor(px / w * cols));
+      const lo = peaks[c * 2], hi = peaks[c * 2 + 1];
+      g.fillStyle = px < played ? colors.accent : colors.muted;
+      g.fillRect(px, mid - hi * mid * .9, Math.max(1, dpr), Math.max(1, (hi - lo) * mid * .9));
+    }
+  } else {
+    g.fillStyle = colors.line; g.fillRect(0, h / 2 - 2 * dpr, w, 4 * dpr);
+    g.fillStyle = colors.accent; g.fillRect(0, h / 2 - 2 * dpr, played, 4 * dpr);
+  }
+  g.font = `${11 * dpr}px system-ui, sans-serif`;
+  g.textBaseline = "top";
+  state.marks.forEach((m, i) => {
+    const mx = x(m.t);
+    g.fillStyle = colors.low; g.fillRect(mx, 0, Math.max(1, 2 * dpr), h);
+    g.fillText(m.label || `#${i + 1}`, mx + 3 * dpr, 2 * dpr + (i % 2) * 13 * dpr, 120 * dpr);
+  });
+  g.fillStyle = colors.fg; g.fillRect(played - dpr, 0, 2 * dpr, h);
+}
+new ResizeObserver(draw).observe(canvas);
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", draw);
+
+let dragFrom = null;
+const timeAt = e => { const r = canvas.getBoundingClientRect(); return clampT((e.clientX - r.left) / r.width * (media.duration || 0)); };
+canvas.addEventListener("pointerdown", e => { if (!media.duration) return; canvas.setPointerCapture(e.pointerId); dragFrom = { x: e.clientX, t: timeAt(e) }; });
+canvas.addEventListener("pointermove", e => {
+  if (!dragFrom || Math.abs(e.clientX - dragFrom.x) < 6) return;
+  const t = timeAt(e);
+  state.a = Math.min(dragFrom.t, t); state.b = Math.max(dragFrom.t, t);
+  renderLoop(false); draw();
+});
+canvas.addEventListener("pointerup", e => {
+  if (!dragFrom) return;
+  if (Math.abs(e.clientX - dragFrom.x) < 6) seek(dragFrom.t);
+  else { state.loop = true; renderLoop(); seek(state.a); save(); }
+  dragFrom = null;
+});
+canvas.addEventListener("pointercancel", () => { dragFrom = null; });
+
+// ---------- playback ----------
+function seek(t) {
+  media.currentTime = clampT(t);
+  lastBeat = null;
+  tick();
+}
+async function togglePlay() {
+  if (!media.src) return;
+  ensureAudio();
+  if (media.paused) {
+    if (state.loop && state.b != null && (media.currentTime >= state.b || media.currentTime < state.a)) media.currentTime = state.a;
+    try { await media.play(); } catch { $("loadStatus").textContent = "The browser would not start playback. Press Play again."; }
+  } else media.pause();
+}
+media.addEventListener("play", () => { $("play").textContent = "Pause"; $("play").setAttribute("aria-pressed", "true"); lastBeat = null; loopFrame(); });
+media.addEventListener("pause", () => { $("play").textContent = "Play"; $("play").setAttribute("aria-pressed", "false"); tick(); });
+media.addEventListener("seeked", () => { lastBeat = null; tick(); });
+media.addEventListener("ended", () => tick());
+$("play").addEventListener("click", togglePlay);
+$("back5").addEventListener("click", () => seek(media.currentTime - 5));
+$("fwd5").addEventListener("click", () => seek(media.currentTime + 5));
+$("seek").addEventListener("input", e => seek(Number(e.target.value)));
+$("mirror").addEventListener("change", e => media.classList.toggle("mirror", e.target.checked));
+
+let rate = 1;
+function applyRate() {
+  media.playbackRate = rate;
+  media.defaultPlaybackRate = rate;
+  const keep = $("keepPitch").checked;
+  media.preservesPitch = keep;
+  if ("webkitPreservesPitch" in media) media.webkitPreservesPitch = keep;
+  $("rate").value = rate;
+  $("rateOut").value = `${rate.toFixed(2)}×`;
+  document.querySelectorAll("[data-rate]").forEach(b => b.setAttribute("aria-pressed", String(Number(b.dataset.rate) === rate)));
+  lastBeat = null;
+}
+document.querySelectorAll("[data-rate]").forEach(b => b.addEventListener("click", () => { rate = Number(b.dataset.rate); applyRate(); }));
+$("rate").addEventListener("input", e => { rate = Number(e.target.value); applyRate(); });
+$("keepPitch").addEventListener("change", applyRate);
+
+// Every frame while playing: keep the loop, move the playhead, update the count.
+function loopFrame() {
+  if (media.paused) return;
+  if (state.loop && state.a != null && state.b != null && state.b > state.a && media.currentTime >= state.b) {
+    media.currentTime = state.a;
+    lastBeat = null;
+  }
+  tick();
+  requestAnimationFrame(loopFrame);
+}
+function tick() {
+  const t = media.currentTime || 0;
+  $("now").textContent = fmt(t);
+  if (document.activeElement !== $("seek")) $("seek").value = t;
+  const n = countAt(t);
+  const box = $("count");
+  box.textContent = n ?? "–";
+  box.classList.toggle("one", n === 1);
+  let current = -1;
+  state.marks.forEach((m, i) => { if (m.t <= t + 0.05) current = i; });
+  document.querySelectorAll("#marks tr").forEach((tr, i) => tr.classList.toggle("current", i === current));
+  draw();
+}
+
+// ---------- loop ----------
+function renderLoop(fields = true) {
+  if (fields) {
+    $("loopA").value = state.a != null ? fmt(state.a) : "";
+    $("loopB").value = state.b != null ? fmt(state.b) : "";
+  }
+  const ready = state.a != null && state.b != null && state.b > state.a;
+  if (!ready) state.loop = false;
+  $("loop").setAttribute("aria-pressed", String(state.loop));
+  $("loopStatus").textContent = state.loop ? `Looping ${fmt(state.a)} to ${fmt(state.b)}.` : ready ? "" : "Set where the loop starts and ends.";
+}
+function setLoopEnd(which, t) {
+  state[which] = t == null ? null : clampT(t);
+  renderLoop(); save(); draw();
+}
+$("setA").addEventListener("click", () => setLoopEnd("a", media.currentTime));
+$("setB").addEventListener("click", () => setLoopEnd("b", media.currentTime));
+for (const which of ["a", "b"]) {
+  $(`loop${which.toUpperCase()}`).addEventListener("change", e => {
+    const t = parseTime(e.target.value);
+    if (e.target.value.trim() && t == null) { $("loopStatus").textContent = "That time was not understood. Use minutes:seconds, such as 1:05.5."; return; }
+    setLoopEnd(which, t);
+  });
+}
+function toggleLoop() {
+  if (!(state.a != null && state.b != null && state.b > state.a)) { renderLoop(); return; }
+  state.loop = !state.loop;
+  renderLoop();
+  if (state.loop && (media.currentTime < state.a || media.currentTime >= state.b)) seek(state.a);
+}
+$("loop").addEventListener("click", toggleLoop);
+$("clearLoop").addEventListener("click", () => { state.a = state.b = null; state.loop = false; renderLoop(); save(); draw(); });
+
+// ---------- count ----------
+function countAt(t) {
+  if (!state.bpm || state.offset == null) return null;
+  const beat = 60 / state.bpm;
+  const k = Math.floor((t - state.offset) / beat + 1e-3);
+  return ((k % 8) + 8) % 8 + 1;
+}
+function renderTempo() {
+  $("bpm").value = state.bpm ? Number(state.bpm.toFixed(1)) : "";
+  $("countStatus").textContent = !state.bpm ? "Tap along to set the tempo." : state.offset == null ? "Now press “This is 1” on a 1." : "";
+  tick();
+}
+const MIN_BPM = 30, MAX_BPM = 300;
+function tap() {
+  if (media.paused) { $("countStatus").textContent = "Start the music, then tap along."; return; }
+  ensureAudio();
+  tapAt(media.currentTime);
+}
+// One tap at media time t. Kept apart from tap() so the tests can call it without playing audio.
+function tapAt(t) {
+  const gap = taps.length ? t - taps.at(-1) : null;
+  if (gap !== null && gap > 0 && gap < 60 / MAX_BPM) {
+    $("countStatus").textContent = `That tap came too soon: the page counts up to ${MAX_BPM} BPM.`;
+    return;
+  }
+  if (gap !== null && (gap <= 0 || gap > 60 / MIN_BPM)) taps = [];
+  taps.push(t);
+  taps = taps.slice(-12);
+  state.phase = t;
+  if (taps.length >= 3) {
+    const gaps = taps.slice(1).map((v, i) => v - taps[i]).sort((x, y) => x - y);
+    const median = gaps[Math.floor(gaps.length / 2)];
+    state.bpm = Math.min(MAX_BPM, Math.max(MIN_BPM, 60 / median));
+    // Keep count 1 on the same beat, moved onto the new taps.
+    if (state.offset != null) {
+      const beat = 60 / state.bpm;
+      state.offset = state.phase + Math.round((state.offset - state.phase) / beat) * beat;
+    }
+    lastBeat = null;
+    renderTempo(); save();
+  } else {
+    $("countStatus").textContent = `Keep tapping… (${taps.length})`;
+  }
+}
+function setOne() {
+  if (!state.bpm) { $("countStatus").textContent = "Set the tempo first: tap along, or type it."; return; }
+  const t = media.currentTime, beat = 60 / state.bpm;
+  // Snap to the nearest tapped beat, if the taps are recent enough to trust.
+  state.offset = state.phase != null && Math.abs(t - state.phase) < 30 ? state.phase + Math.round((t - state.phase) / beat) * beat : t;
+  lastBeat = null;
+  renderTempo(); save();
+  $("countStatus").textContent = `Count 1 set at ${fmt(state.offset)}.`;
+}
+function nudge(seconds) {
+  if (state.offset == null) { $("countStatus").textContent = "Press “This is 1” first."; return; }
+  state.offset += seconds;
+  lastBeat = null;
+  tick(); save();
+  $("countStatus").textContent = `Count moved ${seconds < 0 ? "earlier" : "later"} by ${Math.abs(seconds * 1000)} ms.`;
+}
+$("tap").addEventListener("click", tap);
+$("isOne").addEventListener("click", setOne);
+$("earlier").addEventListener("click", () => nudge(-0.02));
+$("later").addEventListener("click", () => nudge(0.02));
+$("bpm").addEventListener("change", e => {
+  const v = Number(e.target.value);
+  state.bpm = v >= MIN_BPM && v <= MAX_BPM ? v : null;
+  lastBeat = null;
+  renderTempo(); save();
+});
+
+// The click: scheduled a little ahead on the audio clock, from where the media is now.
+function ensureAudio() {
+  if (!audio) audio = new (window.AudioContext || window.webkitAudioContext)();
+  if (audio.state === "suspended") audio.resume();
+}
+function blip(when, accent) {
+  const osc = audio.createOscillator(), gain = audio.createGain();
+  osc.frequency.value = accent ? 1760 : 1100;
+  gain.gain.setValueAtTime(0.0001, when);
+  gain.gain.exponentialRampToValueAtTime(accent ? 0.5 : 0.25, when + 0.002);
+  gain.gain.exponentialRampToValueAtTime(0.0001, when + 0.05);
+  osc.connect(gain).connect(audio.destination);
+  osc.start(when); osc.stop(when + 0.06);
+}
+setInterval(() => {
+  if (!audio || media.paused || !$("click").checked || !state.bpm || state.offset == null) return;
+  const beat = 60 / state.bpm, t = media.currentTime, speed = media.playbackRate || 1;
+  const k = Math.ceil((t - state.offset) / beat - 1e-3);
+  if (k === lastBeat) return;
+  const wait = (state.offset + k * beat - t) / speed;
+  if (wait > 0.12) return;
+  if (state.loop && state.b != null && state.offset + k * beat >= state.b) return;
+  lastBeat = k;
+  blip(audio.currentTime + Math.max(0, wait), ((k % 8) + 8) % 8 === 0);
+}, 25);
+
+// ---------- marks ----------
+function renderChips() {
+  const box = $("chips");
+  box.replaceChildren(...LABELS[state.dance].map(label => {
+    const b = document.createElement("button");
+    b.type = "button"; b.textContent = label;
+    b.addEventListener("click", () => addMark(label));
+    return b;
+  }));
+}
+$("dance").addEventListener("change", e => { state.dance = e.target.value; renderChips(); save(); });
+
+function addMark(label = "", t = media.currentTime) {
+  state.marks.push({ t: clampT(t), label });
+  state.marks.sort((x, y) => x.t - y.t);
+  renderMarks(); save(); draw();
+  $("loadStatus").textContent = `Mark “${label || "unnamed"}” added at ${fmt(t)}.`;
+}
+$("addMark").addEventListener("click", () => {
+  addMark("");
+  const i = state.marks.findIndex(m => Math.abs(m.t - clampT(media.currentTime)) < 1e-6);
+  document.querySelectorAll("#marks input.label")[i]?.focus();
+});
+
+function renderMarks() {
+  const body = $("marks");
+  body.replaceChildren(...state.marks.map((m, i) => {
+    const tr = document.createElement("tr");
+    const name = m.label || `mark ${i + 1}`;
+    tr.innerHTML = `<td><input class="time" type="text" inputmode="decimal"></td>
+      <td><input class="label" type="text" placeholder="Name"></td>
+      <td class="actions"><button type="button" data-act="go">Go</button> <button type="button" data-act="loop">Loop</button> <button type="button" data-act="del">Delete</button></td>`;
+    const [time, label] = tr.querySelectorAll("input");
+    time.value = fmt(m.t); time.setAttribute("aria-label", `Time of ${name}`);
+    label.value = m.label; label.setAttribute("aria-label", `Name of the mark at ${fmt(m.t)}`);
+    tr.querySelector('[data-act="go"]').setAttribute("aria-label", `Go to ${name}`);
+    tr.querySelector('[data-act="loop"]').setAttribute("aria-label", `Loop ${name} up to the next mark`);
+    tr.querySelector('[data-act="del"]').setAttribute("aria-label", `Delete ${name}`);
+    time.addEventListener("change", () => {
+      const t = parseTime(time.value);
+      if (t == null) { time.value = fmt(m.t); return; }
+      m.t = clampT(t);
+      state.marks.sort((x, y) => x.t - y.t);
+      renderMarks(); save(); draw();
+    });
+    label.addEventListener("input", () => { m.label = label.value; save(); draw(); renderExport(); });
+    tr.querySelector('[data-act="go"]').addEventListener("click", () => seek(m.t));
+    tr.querySelector('[data-act="loop"]').addEventListener("click", () => {
+      const next = state.marks.find(x => x.t > m.t + 0.05);
+      state.a = m.t; state.b = next ? next.t : media.duration; state.loop = true;
+      renderLoop(); save(); seek(m.t);
+    });
+    tr.querySelector('[data-act="del"]').addEventListener("click", () => {
+      state.marks.splice(state.marks.indexOf(m), 1);
+      renderMarks(); save(); draw();
+      $("loadStatus").textContent = `Deleted ${name}.`;
+      (body.querySelectorAll("button")[0] || $("addMark")).focus();
+    });
+    return tr;
+  }));
+  const any = state.marks.length > 0;
+  $("marksTable").hidden = !any; $("noMarks").hidden = any; $("clearMarks").hidden = !any;
+  renderExport();
+  tick();
+}
+$("clearMarks").addEventListener("click", () => {
+  if (!confirm(`Delete all ${state.marks.length} marks for this file?`)) return;
+  state.marks = []; renderMarks(); save(); draw();
+});
+
+// ---------- export and import ----------
+function renderExport() {
+  const rows = state.marks.map(m => [fmt(m.t, 2, true), m.label.replaceAll("|", "/").trim()]);
+  $("export").value = $("format").value === "list"
+    ? rows.map(([t, l]) => `- ${t}${l ? " " + l : ""}`).join("\n")
+    : ["| From | Section | Listen for |", "| --- | --- | --- |", ...rows.map(([t, l]) => `| ${t} | ${l} |  |`)].join("\n");
+}
+$("format").addEventListener("change", renderExport);
+
+function legacyCopy(text) {
+  const previous = document.activeElement;
+  const field = Object.assign(document.createElement("textarea"), { value: text });
+  field.setAttribute("readonly", "");
+  field.style.cssText = "position:fixed;inset-block-start:0;opacity:0";
+  document.body.append(field);
+  field.select();
+  try { return document.execCommand("copy"); } finally { field.remove(); previous?.focus({ preventScroll: true }); }
+}
+let copyTimer = 0, lastCopyMessage = "";
+$("copy").addEventListener("click", async () => {
+  const text = $("export").value;
+  let ok = false;
+  if (text) {
+    try { await navigator.clipboard.writeText(text); ok = true; }
+    catch { ok = legacyCopy(text); }
+  }
+  let message = !text ? "Nothing to copy yet" : ok ? "Copied" : "Copy failed: select the text and copy it";
+  if (message === lastCopyMessage) message += "\u00A0";
+  lastCopyMessage = message;
+  clearTimeout(copyTimer);
+  const tip = $("copyTip");
+  tip.textContent = "";
+  requestAnimationFrame(() => (tip.textContent = message));
+  copyTimer = setTimeout(() => (tip.textContent = ""), 2500);
+});
+
+$("doImport").addEventListener("click", () => {
+  let added = 0;
+  for (const line of $("import").value.split("\n")) {
+    const m = line.match(/^[\s|*-]*(\d+:\d{2}(?:\.\d+)?)\s*[|:–-]?\s*(.*)$/);
+    if (!m) continue;
+    const t = parseTime(m[1]);
+    if (t == null) continue;
+    const label = m[2].split("|")[0].trim();
+    state.marks.push({ t: clampT(t), label });
+    added++;
+  }
+  state.marks.sort((x, y) => x.t - y.t);
+  renderMarks(); save(); draw();
+  $("importStatus").textContent = added ? `Added ${added} mark${added > 1 ? "s" : ""}.` : "No line started with a time.";
+  if (added) $("import").value = "";
+});
+
+// ---------- keyboard ----------
+document.addEventListener("keydown", e => {
+  if (e.metaKey || e.ctrlKey || e.altKey || !media.src) return;
+  const el = e.target;
+  if (el.closest("input, textarea, select")) return;
+  const onControl = el.closest("button, summary, a, label");
+  const key = e.key.toLowerCase();
+  if (key === " " && !onControl) { e.preventDefault(); togglePlay(); }
+  else if (key === "arrowleft" && !onControl) { e.preventDefault(); seek(media.currentTime - 5); }
+  else if (key === "arrowright" && !onControl) { e.preventDefault(); seek(media.currentTime + 5); }
+  else if (key === "t") tap();
+  else if (key === "1") setOne();
+  else if (key === "m") addMark("");
+  else if (key === "a") setLoopEnd("a", media.currentTime);
+  else if (key === "b") setLoopEnd("b", media.currentTime);
+  else if (key === "l") toggleLoop();
+});
+</script>
+</body>
+</html>

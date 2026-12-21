@@ -10,3 +10,9 @@ After changing a note or the checker, run:
 python3 .claude/skills/curate/scripts/check_notes.py
 python3 .claude/skills/curate/scripts/test_check_notes.py
 ```
+
+After changing a page in `interactive/`, also run its browser tests. They need Google Chrome or Chromium, and are skipped without one:
+
+```bash
+python3 .claude/skills/curate/scripts/test_interactive.py
+```

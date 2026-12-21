@@ -70,7 +70,7 @@ Ten minutes, no partner.
 1. Open the player for your dance and count aloud from 1 to 8 with it.
 2. Salsa: say "one" or "five" right after the open tones. Bachata: say "tap" on the low bongó stroke.
 3. Turn the spoken count or the hints off, and keep going for a minute.
-4. Put on a song. Start it somewhere in the middle, find a 1, and check it against the next change of section.
+4. Put on a song. Start it somewhere in the middle, find a 1, and check it against the next change of section. In the [practice player](../../interactive/practice-player.html) you can tap the beat, press “This is 1”, and let it count on to check you.
 5. Tango: walk on the strong beats and count your steps from the start of a phrase. Does the next phrase start after eight?
 
 ## Check yourself

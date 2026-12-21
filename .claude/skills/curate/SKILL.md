@@ -62,6 +62,7 @@ When hearing or trying something would teach it faster than reading, add a page 
 - Link the page from its note, from `interactive/README.md` and from the "Try it" table of the website's home page, `index.md`.
 - Link back to the note from the page with `href` set to the note's web address (`.html`) and `data-note` to the `.md` file, for example `<a href="../bachata/music/clave.html" data-note="../bachata/music/clave.md">`. A line of script switches to `data-note` when the page is not served over the web, and the checker checks that the `.md` file exists and that `href` is its web address.
 - Open the page in a browser and try every control before you finish.
+- Run `python3 .claude/skills/curate/scripts/test_interactive.py`. When you fix a bug in a page, or add behaviour a click-through could miss, add a case for it to `scripts/interactive_tests.html`.
 
 ## The website
 
