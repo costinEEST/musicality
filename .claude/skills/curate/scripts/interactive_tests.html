@@ -62,8 +62,17 @@ async function practicePlayer() {
   const loudest = peaks ? Math.max(...Array.from(peaks, Math.abs)) : NaN;
   check("newest file keeps its name", $("fileName").textContent === "regression-quiet.wav", $("fileName").textContent);
   check("newest file keeps its waveform", peaks && loudest === 0, `peaks ${peaks ? "loudest " + loudest : "missing"}`);
-  check("newest file keeps its status", $("loadStatus").textContent.includes("regression-quiet.wav"), $("loadStatus").textContent);
+  check("newest file keeps its status", $("loadStatus").textContent === "Opened “regression-quiet.wav”, 1:10 long.", $("loadStatus").textContent);
   check("newest file keeps its length", Math.abs(run("media.duration") - 70) < 0.1, run("media.duration"));
+
+  // Files the browser cannot play are reported, not shown as opened.
+  await win.load(new File([new Uint8Array(4096).map((_, i) => (i * 7919) % 251)], "regression-noise.mp3", { type: "audio/mpeg" }));
+  check("unplayable file is reported", $("loadStatus").textContent.startsWith("This browser cannot play “regression-noise.mp3”"), $("loadStatus").textContent);
+  check("unplayable file hides the player", $("player").hidden, `hidden ${$("player").hidden}`);
+  await win.load(new File([new Uint8Array(16)], "regression.trk"));
+  check("unknown file type is refused", $("loadStatus").textContent === "“regression.trk” does not look like a song or a video.", $("loadStatus").textContent);
+  await win.load(quiet);
+  check("a good file opens after a bad one", $("loadStatus").textContent === "Opened “regression-quiet.wav”, 1:10 long." && !$("player").hidden, $("loadStatus").textContent);
 
   // Tap tempo stays between 30 and 300 BPM.
   run("taps = []; state.bpm = null");
