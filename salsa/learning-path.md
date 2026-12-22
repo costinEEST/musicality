@@ -6,7 +6,7 @@ Steps 1 to 3 need no background. Later steps build on them. A step is done when 
 | --- | --- | --- | --- |
 | 1 | Find the beat | step or clap evenly with the music for a whole song | [Find the beat](../shared/music/find-the-beat.md) |
 | 2 | Find count 1 | hear where 1 is, and find it again after losing it | [Find count 1](../shared/music/find-count-1.md) |
-| 3 | Hear the phrase | feel where a phrase of eight counts begins, and where a longer section ends | to write, in music |
+| 3 | Hear the phrase | hear where a musical phrase ends, and follow several groups of eight to a section change | [Hear the phrase](../shared/music/hear-the-phrase.md) |
 | 4 | Recognise the clave | clap son clave over a recording, and tell the three side from the two side | [The clave](music/clave.md) |
 | 5 | Separate the percussion | follow the congas, bongó, timbales and bells one at a time | [Mi Gente](listening/mi-gente.md) to start; more to write, in instruments |
 | 6 | Follow the bass and piano | hear how the bass anticipates the beat and how the piano montuno repeats | [Mi Gente](listening/mi-gente.md) to start; more to write, in instruments |

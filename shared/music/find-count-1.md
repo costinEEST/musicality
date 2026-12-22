@@ -19,7 +19,7 @@ dancer    1 2 3 4 5 6 7 8
 musician  1 2 3 4 1 2 3 4
 ```
 
-That is why 5 is so easy to mistake for 1. Many instruments do the same thing on both.
+That is why 5 is so easy to mistake for 1. Many instruments do the same thing on both. Your ear adds groups of its own, too: even in a row of identical notes, people tend to hear twos, threes or fours ([Rush, p. 5](https://tobyrush.com/theorypages/pdf/en-us/the-whole-enchilada-set.pdf)). So check your 1 against the music, not only against your feeling.
 
 Tango dancers do not normally use this count. The question there is where a phrase starts, which is covered below.
 
@@ -40,7 +40,7 @@ Both steps come from [SalsaCoach](https://mysalsacoach.com/learn/how-to-find-the
 
 **Tango**
 
-Listen for phrases instead of a 1. A typical phrase is four bars, or eight walking steps on the strong beats. In Tanturi's "Que nunca me falte", for example, each phrase ends on the seventh strong beat, the eighth is silent, and the next phrase starts on a strong one ([Tangology 101](https://tangology101.com/main.cfm/id/983)).
+Listen for phrases instead of a 1. A common four-bar unit spans eight walking beats when you walk on beats 1 and 3. In Tanturi's "Que nunca me falte", for example, the example phrases end on the seventh strong beat, the eighth is silent, and the next phrase starts on a strong one ([Tangology 101](https://tangology101.com/main.cfm/id/983)). These units can form part of longer phrases. See [Hear the phrase](hear-the-phrase.md#how-it-varies).
 
 ## How it varies
 
@@ -88,10 +88,13 @@ Ten minutes, no partner.
 
 </details>
 
+For the next step, practise [hearing the phrase](hear-the-phrase.md).
+
 ## Sources
 
 - [How to find the 1](https://mysalsacoach.com/learn/how-to-find-the-1/), SalsaCoach
 - [Against clave](https://sonycasino.com/2015/06/20/against-clave-why-this-instrument-may-not-be-the-best-one-in-helping-you-keep-a-beat), Son y Casino, 2015
+- Toby W. Rush, [*Music Theory for Musicians and Normal People*](https://tobyrush.com/theorypages/pdf/en-us/the-whole-enchilada-set.pdf), tobyrush.com, undated: how we group beats (p. 5)
 - [Bachata instruments](https://www.salsavida.com/articles/bachata-instruments/), Takeshi Young, Salsa Vida
 - [Bachata Breakdown En Vivo](https://www.iasorecords.com/release/bachata-breakdown-en-vivo), iASO Records: bass in derecho and majao
 - [Bachata rhythms](https://beatlab.app/en/bachata/), BeatLab
