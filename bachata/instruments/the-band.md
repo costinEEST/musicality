@@ -48,7 +48,7 @@ Some ideas, one instrument at a time:
 
 ## Listen to
 
-[Romeo Santos, "You"](https://music.apple.com/us/album/you/471342193?i=471342618), *Fórmula, Vol. 1* (2011). Times from [Rocksmith+](https://www.ubisoft.com/en-us/game/rocksmith/plus/news-updates/42YP2fih1AY3wVyZhWhLrZ/breaking-down-bachata-part-3-guitars):
+[Romeo Santos, "You"](https://music.youtube.com/watch?v=4wbbWxLgw70) ([Spotify preview](https://open.spotify.com/embed/track/1sQrCwV8vvtYLqa0KQlwE9), [Apple Music](https://music.apple.com/us/album/you/471342193?i=471342618)), *Fórmula, Vol. 1* (2011). YouTube Music and Spotify list the 2012 deluxe edition (4:09 and 4:08 respectively). Apple Music lists the original 2011 edition (4:09). Times from [Rocksmith+](https://www.ubisoft.com/en-us/game/rocksmith/plus/news-updates/42YP2fih1AY3wVyZhWhLrZ/breaking-down-bachata-part-3-guitars):
 
 | From | Listen for |
 | --- | --- |
@@ -57,7 +57,7 @@ Some ideas, one instrument at a time:
 | 1:17 | majao in the percussion, while bass and segunda keep their pattern |
 | 2:07 | electric guitar solos, bongó fills: the mambo |
 
-Also: ["Héroe Favorito"](../listening/heroe-favorito.md), for the percussion.
+Also: ["Héroe Favorito"](../listening/heroe-favorito.md), for the percussion, and [*Bachata Breakdown*](../listening/bachata-breakdown.md), a teaching album with each instrument on its own track.
 
 ## Train your ear
 

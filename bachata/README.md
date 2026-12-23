@@ -19,6 +19,7 @@ _No notes yet._
 ## Listening
 
 - [Héroe Favorito](listening/heroe-favorito.md) (draft): Romeo Santos, 2017, with times for derecho, majao and mambo
+- [Bachata Breakdown](listening/bachata-breakdown.md) (draft): a teaching album by Carlos Cinta and Joan Soriano, 2010, with isolated instruments and spoken counts
 
 ## Practice
 

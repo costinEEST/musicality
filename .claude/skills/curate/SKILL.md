@@ -77,7 +77,12 @@ GitHub Pages publishes the repository from `main` at https://costineest.github.i
 - Identify a recording by artist, title, album or label, and year, plus orchestra and singer where they matter. State which version you mean, because live takes, remasters and re-recordings differ.
 - If you cannot verify a claim, leave it out, or keep it and mark it `(unverified)`.
 - Where origins are disputed, name the competing accounts. This is common for the birth of salsa and of tango.
-- Link each recording directly, at the track where possible, and check that the link is the version you describe.
+- Link each recording directly, at the track where possible, and check that the link is the version you describe: compare album and length.
+- Make YouTube Music the main link (`music.youtube.com/watch?v=...`, or `playlist?list=...` for an album). After it, at the first mention in a note, add Spotify and Apple Music: `[Title](YouTube Music) ([Spotify preview](...), [Apple Music](...))`. Later mentions need only the main link.
+  - For Spotify, use the embed address, `https://open.spotify.com/embed/track/<id>` or `/embed/album/<id>`. The ordinary track and album pages can prompt for a login when Play is pressed. Check that the embed offers a preview and can play in a logged-out browser. The preview is short, so prefer a full recording for listening exercises.
+  - Leave out a service that does not have the recording. Search alternate spellings and the artist and album before concluding a track is unavailable. If it is missing from YouTube Music, or has no Spotify preview, look for a legal copy elsewhere, such as Bandcamp, the label's site or the Internet Archive.
+  - When a note studies an album track by track, give each track its own direct links in the track list so the reader can open the same track on each service.
+  - When times come from a particular video, keep that video as the main link and add the album version after it.
 - Give timestamps only for an identified version, and only if the user or a source supplied them. You cannot hear a recording, so do not invent what happens at a given second.
 - Read [references/pitfalls.md](references/pitfalls.md) before writing about rhythm, structure or origins.
 

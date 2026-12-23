@@ -60,7 +60,8 @@ Some ideas to try:
 
 - **Salsa:** [SalsaCoach trainer](https://mysalsacoach.com/trainer), which plays a practice band and lets you tap each 1
 - **Bachata:** [Salsa Vida instrument mixer](https://www.salsavida.com/articles/bachata-instruments/), with the bongó alone and the count switched on
-- **Bachata, a song:** [Romeo Santos, "Propuesta indecente"](https://music.apple.com/us/album/propuesta-indecente/804225637?i=804225726), *Fórmula, Vol. 2*
+- **Bachata, a song:** [Romeo Santos, "Propuesta indecente"](https://music.youtube.com/watch?v=wJYy7Yuf1Ig) ([Spotify preview](https://open.spotify.com/embed/track/5PycBIeabfvX3n9ILG7Vrv), [Apple Music](https://music.apple.com/us/album/propuesta-indecente/804225637?i=804225726)), *Fórmula, Vol. 2* (the YouTube Music link is the single, same length)
+- **Bachata, counted aloud:** [*Bachata Breakdown*](../../bachata/listening/bachata-breakdown.md), a teaching album with a spoken count
 - **Tango:** Ricardo Tanturi, "Que nunca me falte", which you can play on the [Tangology 101 page](https://tangology101.com/main.cfm/id/983)
 
 ## Train your ear

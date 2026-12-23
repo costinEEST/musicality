@@ -30,7 +30,7 @@ The times come from [Rocksmith+, Part 2](https://www.ubisoft.com/en-us/game/rock
 
 ## Link
 
-[Album version on Apple Music](https://music.apple.com/us/album/h%C3%A9roe-favorito/1258803732?i=1258804101), 4:00, or the [official audio on YouTube](https://www.youtube.com/watch?v=0Hw9TFdApWA). Check the length: an edit or live version will not match the times.
+[Album version on YouTube Music](https://music.youtube.com/watch?v=OkWgG8WD0ZA) ([Spotify preview](https://open.spotify.com/embed/track/6BdAwMv1YorLfkBWlE493X), [Apple Music](https://music.apple.com/us/album/h%C3%A9roe-favorito/1258803732?i=1258804101)), 4:00. Check the length: an edit or live version will not match the times.
 
 ## Train your ear
 
@@ -42,4 +42,4 @@ The times come from [Rocksmith+, Part 2](https://www.ubisoft.com/en-us/game/rock
 ## Sources
 
 - [Breaking Down Bachata, Part 1: Overview](https://www.ubisoft.com/en-us/game/rocksmith/plus/news-updates/4JGuRsatSHe2lZ4XuGxuUF/breaking-down-bachata-part-1-overview) and [Part 2: Percussion](https://www.ubisoft.com/en-us/game/rocksmith/plus/news-updates/3DgS3IltlNGQk5RL2CvHgZ/breaking-down-bachata-part-2-percussion), Leila Abdul-Rauf, Rocksmith+, 2021: structure and times
-- Apple Music: album and length
+- YouTube Music, Spotify and Apple Music: album and length

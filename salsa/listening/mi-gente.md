@@ -18,7 +18,7 @@ The title means "my people", and in the chorus the lead singer asks his people t
 
 ## Link
 
-[Studio version, 5:27](https://music.apple.com/us/album/mi-gente/1466317309?i=1466317572). Check the length before you start. There are also live versions with the Fania All-Stars, such as [San Juan, 1973](https://music.apple.com/us/album/mi-gente-feat-h%C3%A9ctor-lavoe-live-in-san-juan-puerto-rico-1973/1465811828?i=1465811838) (7:08), and their times will not match.
+[Studio version, 5:27](https://music.youtube.com/watch?v=JkO2UgeXrlY) ([Spotify preview](https://open.spotify.com/embed/track/3m2bHdJJ8jtf1UYeFdwY66), [Apple Music](https://music.apple.com/us/album/mi-gente/1466317309?i=1466317572)). Check the length before you start. There are also live versions with the Fania All-Stars, such as [San Juan, 1973](https://music.youtube.com/watch?v=WCe_E7Q72WA) ([Spotify preview](https://open.spotify.com/embed/track/40cAjne2koWEDYmAvZ9bIQ), [Apple Music](https://music.apple.com/us/album/mi-gente-feat-h%C3%A9ctor-lavoe-live-in-san-juan-puerto-rico-1973/1465811828?i=1465811838)) (7:08), and their times will not match.
 
 ## Map
 
@@ -102,4 +102,4 @@ Play the song once for each step. The clave is left out on purpose: no source gi
 - [La Voz](https://fania.com/record/la-voz/), John Child, Fania: musicians, composer, arranger, year
 - [Salsa instruments](https://mysalsacoach.com/learn/salsa-instruments/), Carlos Morales Jr., SalsaCoach: what each instrument usually plays
 - [Mi Gente: Fania Records & New York Salsa Music](https://teachrocklessonpdf.s3.amazonaws.com/Book4/Mi+Gente_Fania+Records+%26+New+York+Salsa+Music_Printable+Lesson.pdf), TeachRock: Lavoe, Fania, the 1974 Kinshasa performance
-- Apple Music: lengths of the studio and 1973 live versions
+- YouTube Music, Spotify and Apple Music: lengths of the studio and 1973 live versions

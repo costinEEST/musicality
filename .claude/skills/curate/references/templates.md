@@ -59,7 +59,7 @@ clave  x . . x . . x . . . x . x . . .   son clave, 3-2
 - Opening: artist, title, album or label, year, orchestra and singer where they matter, style, and why this song is worth studying
 - `## Map`: table of section, timestamp if known for this version, what to listen for
 - `## In the dance`: ideas for each section
-- `## Link`: official recording of this version
+- `## Link`: official recording of this version, on YouTube Music first, then Spotify (embed address) and Apple Music
 - `## Train your ear`
 
 ## practice

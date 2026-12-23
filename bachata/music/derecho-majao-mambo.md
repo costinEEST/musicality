@@ -77,7 +77,7 @@ A whiteboard in a [video by Juan García](https://www.youtube.com/watch?v=8UwAAw
 
 1. [Interactive rhythm grid](../../interactive/bachata-rhythms.html): a synthesized loop, not a recording, with every instrument shown on the count.
 2. [Romeo Santos, "Héroe Favorito"](../listening/heroe-favorito.md), *Golden* (2017): all three rhythms, with times from a published analysis.
-3. [Romeo Santos, "You"](https://music.apple.com/us/album/you/471342193?i=471342618), *Fórmula, Vol. 1* (2011): majao at 1:17 while the bass and rhythm guitar keep their derecho pattern, and the mambo from 2:07 ([Rocksmith+](https://www.ubisoft.com/en-us/game/rocksmith/plus/news-updates/42YP2fih1AY3wVyZhWhLrZ/breaking-down-bachata-part-3-guitars)).
+3. [Romeo Santos, "You"](https://music.youtube.com/watch?v=4wbbWxLgw70) ([Spotify preview](https://open.spotify.com/embed/track/1sQrCwV8vvtYLqa0KQlwE9), [Apple Music](https://music.apple.com/us/album/you/471342193?i=471342618)), *Fórmula, Vol. 1* (2011, YouTube Music and Spotify link to the 2012 deluxe edition, 4:08–4:09): majao at 1:17 while the bass and rhythm guitar keep their derecho pattern, and the mambo from 2:07 ([Rocksmith+](https://www.ubisoft.com/en-us/game/rocksmith/plus/news-updates/42YP2fih1AY3wVyZhWhLrZ/breaking-down-bachata-part-3-guitars)).
 
 ## Train your ear
 
@@ -106,6 +106,7 @@ A whiteboard in a [video by Juan García](https://www.youtube.com/watch?v=8UwAAw
 
 ## Go further
 
+- [*Bachata Breakdown*](../listening/bachata-breakdown.md), Carlos Cinta and Joan Soriano, 2010: an album with the güira alone and counted, to practise double against single time
 - [Bachata Breakdown En Vivo](https://www.iasorecords.com/release/bachata-breakdown-en-vivo), iASO Records: the patterns of all five instruments, in text. The DVD itself is sold by email. Short videos: [introduction](https://www.youtube.com/watch?v=wFcU9fAFvXg), [the three rhythms on güira](https://www.youtube.com/watch?v=Rqx8jrW4ZbI), [on bongó and güira](https://www.youtube.com/watch?v=kSQVKBmtZu4), [bongó rhythms](https://www.youtube.com/watch?v=gvQUbm6at3Y)
 - [Derecho, majao and mambo](https://getdentro.com/learn/bachata-song-structure-derecho-majao-mambo), Dentro: a short article with its own player
 - [BeatLab, bachata](https://beatlab.app/en/bachata/): an app with recorded instruments you can switch on and off, paid

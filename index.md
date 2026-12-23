@@ -29,10 +29,10 @@ For every dance: [Find the beat](shared/music/find-the-beat.md), [Find count 1](
 
 ## Recent notes
 
+- [Bachata Breakdown](bachata/listening/bachata-breakdown.md): a teaching album with isolated instruments and spoken counts
 - [Mi Gente](salsa/listening/mi-gente.md): one salsa song, followed part by part
 - [Derecho, majao and mambo](bachata/music/derecho-majao-mambo.md): the three rhythms of a bachata song
 - [The bachata band](bachata/instruments/the-band.md): what each instrument plays
 - [Héroe Favorito](bachata/listening/heroe-favorito.md): a bachata song with times for each rhythm
-- [Hear the phrase](shared/music/hear-the-phrase.md): where a musical sentence ends, in all three dances
 
 Most notes are drafts: a fact may still be unchecked, and the note says so. The source of everything is on [GitHub](https://github.com/costinEEST/musicality).

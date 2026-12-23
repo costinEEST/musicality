@@ -81,10 +81,10 @@ Some ideas to try:
 
 Choose an example from the dance you are learning:
 
-1. **Tango:** [Ricardo Tanturi, "Que nunca me falte"](https://www.youtube.com/watch?v=8Ot_TIvT3lg), sung by Enrique Campos, 1943 (singer and year as given in the video title). This is the video used on the [Tangology 101 page](https://tangology101.com/main.cfm/id/983), whose author describes phrases closing on the seventh walking beat, with a silent eighth.
+1. **Tango:** [Ricardo Tanturi, "Que nunca me falte"](https://www.youtube.com/watch?v=8Ot_TIvT3lg), sung by Enrique Campos, 1943 (singer and year as given in the video title). It is also on the album *Una emoción* ([YouTube Music](https://music.youtube.com/watch?v=nCJsqFQQ800), [Apple Music](https://music.apple.com/us/album/que-nunca-me-falte/395661833?i=395661976)), and on Spotify in [another release](https://open.spotify.com/embed/track/1jtNSmQj95bY8LzF1FoHvk) (preview). This is the video used on the [Tangology 101 page](https://tangology101.com/main.cfm/id/983), whose author describes phrases closing on the seventh walking beat, with a silent eighth.
 2. **Tango:** Carlos Di Sarli, "Bahía Blanca", in two clips on the [same page](https://tangology101.com/main.cfm/id/983). The author hears the first two four-bar units as a question and the next two as an answer. Use the linked clips for that analysis (recording version unconfirmed).
-3. **Bachata:** [Romeo Santos, "Héroe Favorito"](https://music.apple.com/us/album/h%C3%A9roe-favorito/1258803732?i=1258804101), *Golden* (2017). The first chorus starts at 0:47 and ends at 1:13 with flourishes in the percussion ([song study](../../bachata/listening/heroe-favorito.md)).
-4. **Salsa:** [Héctor Lavoe, "Mi Gente"](https://music.apple.com/us/album/mi-gente/1466317309?i=1466317572), *La Voz* (1975), for the short phrases of the coro ([song study](../../salsa/listening/mi-gente.md)).
+3. **Bachata:** [Romeo Santos, "Héroe Favorito"](https://music.youtube.com/watch?v=OkWgG8WD0ZA) ([Spotify preview](https://open.spotify.com/embed/track/6BdAwMv1YorLfkBWlE493X), [Apple Music](https://music.apple.com/us/album/h%C3%A9roe-favorito/1258803732?i=1258804101)), *Golden* (2017). The first chorus starts at 0:47 and ends at 1:13 with flourishes in the percussion ([song study](../../bachata/listening/heroe-favorito.md)).
+4. **Salsa:** [Héctor Lavoe, "Mi Gente"](https://music.youtube.com/watch?v=JkO2UgeXrlY) ([Spotify preview](https://open.spotify.com/embed/track/3m2bHdJJ8jtf1UYeFdwY66), [Apple Music](https://music.apple.com/us/album/mi-gente/1466317309?i=1466317572)), *La Voz* (1975), for the short phrases of the coro ([song study](../../salsa/listening/mi-gente.md)).
 
 ## Train your ear
 
@@ -92,8 +92,8 @@ Ten minutes, no partner.
 
 1. Play ["Que nunca me falte"](https://www.youtube.com/watch?v=8Ot_TIvT3lg) and walk on the strong beats. When you hear the ending in the example, hold through the silent eighth and resume on the next strong beat.
 2. Play the two ["Bahía Blanca"](https://tangology101.com/main.cfm/id/983) clips. After each four-bar unit, say "open" or "closed". There is no answer key, so notice what made you decide.
-3. Play ["Héroe Favorito"](https://music.apple.com/us/album/h%C3%A9roe-favorito/1258803732?i=1258804101) from 0:47. Find the pulse, then count groups of eight on your fingers from the nearest clear 1. Note the vocal phrase endings and the percussion flourishes around 1:13. Do they always land at the end of a group of 32?
-4. Play the coro of ["Mi Gente"](https://music.apple.com/us/album/mi-gente/1466317309?i=1466317572). Raise one hand for the lead singer and the other for the chorus. Keep tapping the beat while they trade lines.
+3. Play ["Héroe Favorito"](https://music.youtube.com/watch?v=OkWgG8WD0ZA) from 0:47. Find the pulse, then count groups of eight on your fingers from the nearest clear 1. Note the vocal phrase endings and the percussion flourishes around 1:13. Do they always land at the end of a group of 32?
+4. Play the coro of ["Mi Gente"](https://music.youtube.com/watch?v=JkO2UgeXrlY). Raise one hand for the lead singer and the other for the chorus. Keep tapping the beat while they trade lines.
 
 ## Check yourself
 
